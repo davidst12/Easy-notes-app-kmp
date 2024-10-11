@@ -40,7 +40,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
@@ -54,20 +53,22 @@ import easynoteskmp.composeapp.generated.resources.keep_off_icon
 import easynoteskmp.composeapp.generated.resources.palette_icon
 import easynoteskmp.composeapp.generated.resources.priority_high
 import easynoteskmp.composeapp.generated.resources.view_agenda
-import org.example.easynoteskmp.Logic.NoteViewModel
-import org.example.easynoteskmp.UI.ColorScheme
-import org.example.easynoteskmp.UI.PreferencesHandler
-import org.example.easynoteskmp.UI.homeDisplay.dialogs.fontSizeDialog
-import org.example.easynoteskmp.UI.homeDisplay.dialogs.noteItemColorsDialog
-import org.example.easynoteskmp.UI.homeDisplay.dialogs.orderDialog
-import org.example.easynoteskmp.UI.homeDisplay.dialogs.priorityDialog
-import org.example.easynoteskmp.UI.homeDisplay.dialogs.themeDialog
+import org.example.easynoteskmp.ViewModels.NoteViewModel
+import org.example.easynoteskmp.Theme.ColorScheme
+import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import org.example.easynoteskmp.UI.dialogs.fontSizeDialog
+import org.example.easynoteskmp.UI.dialogs.noteItemColorsDialog
+import org.example.easynoteskmp.UI.dialogs.orderDialog
+import org.example.easynoteskmp.UI.dialogs.priorityDialog
+import org.example.easynoteskmp.UI.dialogs.themeDialog
+import org.example.easynoteskmp.Utils.OrderValues
 import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun HomeHeader(
     viewModel: NoteViewModel,
-    colorFactory: ColorScheme){
+    colorFactory: ColorScheme
+){
 
     val highlightEvent = viewModel.highlightEvent
 
@@ -257,7 +258,7 @@ fun searchTopBar(
             ) {
                 Spacer(modifier = Modifier.padding(start = 4.dp))
                 Icon(
-                    imageVector = if(perfsHandler.normalLazyColumLayoutExample){
+                    imageVector = if(perfsHandler.getIfIsNormalGrid()){
                         vectorResource(Res.drawable.dashboard)
                     }else{
                         vectorResource(Res.drawable.view_agenda)
@@ -364,7 +365,7 @@ fun searchTopBar(
         orderDialog(
             {openOrderDialog = false},
             {
-                newOrder: NoteViewModel.OrderValues ->
+                newOrder: OrderValues ->
                 viewModel.newOrder(newOrder)
             }
         )

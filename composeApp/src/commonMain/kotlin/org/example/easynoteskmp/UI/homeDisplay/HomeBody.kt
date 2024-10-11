@@ -2,8 +2,6 @@
 
 package org.example.easynoteskmp.UI.homeDisplay
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -25,7 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
@@ -35,59 +32,48 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.DismissDirection
-import androidx.compose.material.DismissState
 import androidx.compose.material.DismissValue
 import androidx.compose.material.Divider
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.FractionalThreshold
 import androidx.compose.material.Icon
-import androidx.compose.material.Surface
 import androidx.compose.material.SwipeToDismiss
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.rememberDismissState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.traceEventEnd
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.keep_icon
 import kotlinx.coroutines.launch
-import org.example.easynoteskmp.Database.Note
-import org.example.easynoteskmp.Database.NoteForDisplay
-import org.example.easynoteskmp.Database.toNoteForDatabase
-import org.example.easynoteskmp.Database.toNoteForDisplay
-import org.example.easynoteskmp.Logic.NoteViewModel
-import org.example.easynoteskmp.UI.ColorScheme
-import org.example.easynoteskmp.UI.PreferencesHandler
-import org.example.easynoteskmp.UI.getColorScheme
-import org.example.easynoteskmp.UI.getNoteItemTheme
+import org.example.easynoteskmp.Objects.NoteForDisplay
+import org.example.easynoteskmp.Objects.toNoteForDatabase
+import org.example.easynoteskmp.Objects.toNoteForDisplay
+import org.example.easynoteskmp.ViewModels.NoteViewModel
+import org.example.easynoteskmp.Theme.ColorScheme
+import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import org.example.easynoteskmp.Theme.getNoteItemTheme
 import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun HomeBody(
     navToDetailedNote : (noteId: Int) -> Unit,
     viewModel: NoteViewModel,
-    colorFactory: ColorScheme){
+    colorFactory: ColorScheme
+){
 
     println("HomeBody created")
     val notesList = viewModel.listState.noteList
@@ -101,8 +87,8 @@ fun HomeBody(
     val event = viewModel.highlightEvent
 
     val perfsHandler = PreferencesHandler.getInstance()
-    val normalGrid = perfsHandler.normalLazyColumLayoutExample
-    val event2 = perfsHandler.themeValueChangeEvent
+    val normalGrid = perfsHandler.getIfIsNormalGrid()
+    val event2 = perfsHandler.preferencesChangeEvent
     //viewModel.newOrder(notesOrder)
     //println("New order = "+notesOrder.name)
 
@@ -196,7 +182,8 @@ fun HomeBody(
 fun swipe(noteForDisplay : NoteForDisplay,
           navToDetailedNote : (noteId: Int) -> Unit,
           viewModel: NoteViewModel,
-          colorFactory: ColorScheme)
+          colorFactory: ColorScheme
+)
 {
     val dismissState = rememberDismissState()
     val scope = rememberCoroutineScope()
@@ -258,7 +245,8 @@ fun NoteItem(
     noteForDisplay : NoteForDisplay,
     navToDetailedNote : (noteId: Int) -> Unit,
     viewModel: NoteViewModel,
-    colorFactory: ColorScheme){
+    colorFactory: ColorScheme
+){
 
     println("CARD CREATED: "+noteForDisplay.id)
 
@@ -270,7 +258,7 @@ fun NoteItem(
     val fontSize = PreferencesHandler.getInstance().getFontSizeMultiplier()
 
     val perfsHandler = PreferencesHandler.getInstance()
-    val appTheme = perfsHandler.getCurrentTheme()
+    val appTheme = perfsHandler.getTheme()
     val noteTheme = getNoteItemTheme(noteForDisplay.noteTheme, appTheme)
 
     val priorityColor = when(note.priority){
