@@ -5,15 +5,12 @@ import androidx.datastore.preferences.core.Preferences
 import io.github.xxfast.kstore.file.utils.DocumentDirectory
 import io.github.xxfast.kstore.utils.ExperimentalKStoreApi
 import kotlinx.cinterop.ExperimentalForeignApi
-import org.example.easynoteskmp.Database.DATA_STORE_FILE_NAME
-import platform.Foundation.NSDocumentDirectory
+import org.example.easynoteskmp.PreferencesDatastore.DATA_STORE_FILE_NAME
 import platform.Foundation.NSFileManager
-import platform.Foundation.NSUserDomainMask
-import platform.posix.err
 
 @OptIn(ExperimentalForeignApi::class, ExperimentalKStoreApi::class)
 fun createDataStore(): DataStore<Preferences> {
-    return org.example.easynoteskmp.Database.createDataStore {
+    return org.example.easynoteskmp.PreferencesDatastore.createDataStore {
         /*val directory = NSFileManager.defaultManager.URLForDirectory(
             directory = NSDocumentDirectory,
             inDomain = NSUserDomainMask,

@@ -1,7 +1,9 @@
 package org.example.easynoteskmp.Database
 
-import co.touchlab.kermit.Logger
 import kotlinx.coroutines.flow.Flow
+import org.example.easynoteskmp.Objects.Note
+import org.example.easynoteskmp.Objects.NoteForDisplay
+import org.example.easynoteskmp.Objects.toNoteForDatabase
 
 class NotesRepository(val notesDao: NoteDao) {
 

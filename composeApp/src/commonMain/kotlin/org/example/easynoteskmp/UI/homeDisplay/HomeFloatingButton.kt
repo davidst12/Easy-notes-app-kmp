@@ -1,6 +1,5 @@
 package org.example.easynoteskmp.UI.homeDisplay
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,8 +11,8 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import org.example.easynoteskmp.Logic.NoteViewModel
-import org.example.easynoteskmp.UI.ColorScheme
+import org.example.easynoteskmp.ViewModels.NoteViewModel
+import org.example.easynoteskmp.Theme.ColorScheme
 
 @Composable
 fun HomeFloatingButton(

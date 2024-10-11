@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
+import org.example.easynoteskmp.Objects.Note
 
 @Dao
 interface NoteDao {
