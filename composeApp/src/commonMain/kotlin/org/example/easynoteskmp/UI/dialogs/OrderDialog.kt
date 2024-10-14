@@ -22,9 +22,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.dialog_accept
+import easynoteskmp.composeapp.generated.resources.dialog_cancel
+import easynoteskmp.composeapp.generated.resources.dialog_order_newest_first_option
+import easynoteskmp.composeapp.generated.resources.dialog_order_newest_last_option
+import easynoteskmp.composeapp.generated.resources.dialog_order_priority_first_option
+import easynoteskmp.composeapp.generated.resources.dialog_order_priority_last_option
+import easynoteskmp.composeapp.generated.resources.dialog_order_title
+import easynoteskmp.composeapp.generated.resources.dialog_priority_high_option
+import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
 import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
 import org.example.easynoteskmp.Theme.getColorScheme
 import org.example.easynoteskmp.Utils.OrderValues
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun orderDialog(
@@ -39,7 +50,11 @@ fun orderDialog(
 
     var selectedOption by remember { mutableStateOf(currentOrder) }
 
-    val priorityListText = listOf("Newest first", "Newest last", "High priority first", "Low priority first")
+    val priorityListText = listOf(
+        stringResource(Res.string.dialog_order_newest_first_option),
+        stringResource(Res.string.dialog_order_newest_last_option),
+        stringResource(Res.string.dialog_order_priority_first_option),
+        stringResource(Res.string.dialog_order_priority_last_option))
 
     Dialog(onDismissRequest = {
         closeDialog()
@@ -59,7 +74,7 @@ fun orderDialog(
                     .padding(15.dp)
             ) {
                 Text(
-                    text = "Choose order",
+                    text = stringResource(Res.string.dialog_order_title),
                     fontSize = 24.sp,
                     color = colorFactory.popupText,
                     modifier = Modifier
@@ -96,7 +111,7 @@ fun orderDialog(
                         .padding(top = 8.dp)
                 ){
                     Text(
-                        text = "Cancel",
+                        text = stringResource(Res.string.dialog_cancel),
                         fontSize = 16.sp,
                         color = colorFactory.icons,
                         modifier = Modifier
@@ -106,7 +121,7 @@ fun orderDialog(
                             }
                     )
                     Text(
-                        text = "Accept",
+                        text = stringResource(Res.string.dialog_accept),
                         fontSize = 16.sp,
                         color = colorFactory.icons,
                         modifier = Modifier

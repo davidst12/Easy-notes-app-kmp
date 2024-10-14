@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Easy notes app</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="dialog_accept">Aceptar</string>
+    <string name="dialog_cancel">Cancelar</string>
+
+    <string name="dialog_theme_title">Elige tema</string>
+    <string name="dialog_font_size_title">Elige tamaño de fuente</string>
+    <string name="dialog_priority_title">Elige prioridad</string>
+    <string name="dialog_order_title">Elige orden</string>
+    <string name="dialog_note_color_title">Elige color</string>
+
+    <string name="dialog_theme_dark_option">Oscuro</string>
+    <string name="dialog_theme_light_option">Claro</string>
+    <string name="dialog_theme_system_option">Tema del sistema</string>
+
+    <string name="dialog_font_small_option">Pequeña</string>
+    <string name="dialog_font_medium_option">Mediana</string>
+    <string name="dialog_font_large_option">Grande</string>
+
+    <string name="dialog_priority_high_option">Alta</string>
+    <string name="dialog_priority_m_high_option">Media-Alta</string>
+    <string name="dialog_priority_m_low_option">Media-Baja</string>
+    <string name="dialog_priority_low_option">Baja</string>
+
+    <string name="dialog_order_newest_first_option">Nuevas primero</string>
+    <string name="dialog_order_newest_last_option">Nuevas ultimas</string>
+    <string name="dialog_order_priority_first_option">Alta prioridad primero</string>
+    <string name="dialog_order_priority_last_option">Baja prioridad primero</string>
+
+    <string name="home_search_hint">Buscar en notas</string>
+
+    <string name="detailed_created_text">Creado: </string>
+    <string name="detailed_edited_text">Editado: </string>
+    <string name="detailed_note_title_hint">Título</string>
+    <string name="detailed_note_body_hint">Nota</string>
+
+    <string name="yesterday">Ayer</string>
+    <string name="today">Hoy</string>
+
+    <string name="menu_theme_text">Tema</string>
+    <string name="menu_pin_text">Fijar</string>
+    <string name="menu_unpin_text">Desfijar</string>
+    <string name="menu_font_text">Tamaño de fuente</string>
+    <string name="menu_order_text">Orden</string>
+    <string name="menu_delete_text">Borrar</string>
+    <string name="menu_priority_text">Prioridad</string>
+</resources>

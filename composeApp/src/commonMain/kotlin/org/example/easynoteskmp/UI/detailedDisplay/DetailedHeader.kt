@@ -25,10 +25,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.detailed_edited_text
+import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
+import easynoteskmp.composeapp.generated.resources.menu_delete_text
+import easynoteskmp.composeapp.generated.resources.menu_pin_text
+import easynoteskmp.composeapp.generated.resources.menu_priority_text
+import easynoteskmp.composeapp.generated.resources.menu_theme_text
+import easynoteskmp.composeapp.generated.resources.menu_unpin_text
 import kotlinx.datetime.LocalDate
 import org.example.easynoteskmp.ViewModels.NoteDetailedViewModel
 import org.example.easynoteskmp.Theme.ColorScheme
 import org.example.easynoteskmp.UI.dialogs.priorityDialog
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun DetailedHeader(
@@ -37,10 +46,20 @@ fun DetailedHeader(
     detailedViewModel: NoteDetailedViewModel,
     colorFactory: ColorScheme
 ){
-
     var menuVisible by remember { mutableStateOf(false) }
-    var priorityMenuVisible by remember { mutableStateOf(false) }
 
+    detailedTopBar(detailedViewModel, colorFactory, editedDate, navToHome) {menuVisible = true}
+    detailedMenu(detailedViewModel, colorFactory, menuVisible) {menuVisible = false}
+}
+
+@Composable
+fun detailedTopBar(
+    detailedViewModel: NoteDetailedViewModel,
+    colorFactory: ColorScheme,
+    editedDate: LocalDate,
+    navToHome : () -> Unit,
+    showMenu : () -> Unit,
+){
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -69,7 +88,7 @@ fun DetailedHeader(
             .wrapContentSize()
         ){
             Text(
-                text = "Edited: " + detailedViewModel.refactorDateString(editedDate),
+                text = stringResource(Res.string.detailed_edited_text) + detailedViewModel.refactorDateString(editedDate),
                 color = colorFactory.noteDate
             )
         }
@@ -80,11 +99,23 @@ fun DetailedHeader(
                 .wrapContentSize()
                 .size(32.dp)
                 .clickable {
-                    menuVisible = true
+                    showMenu()
                 },
             tint = colorFactory.icons
         )
     }
+}
+
+@Composable
+fun detailedMenu(
+    detailedViewModel: NoteDetailedViewModel,
+    colorFactory: ColorScheme,
+    menuVisible: Boolean,
+    dismissMenu : () -> Unit,
+){
+
+    var priorityMenuVisible by remember { mutableStateOf(false) }
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -94,22 +125,22 @@ fun DetailedHeader(
     ){
         Row (
             horizontalArrangement = Arrangement.End,
-            ) {
+        ) {
             DropdownMenu(
                 expanded = menuVisible,
                 onDismissRequest = {
-                    menuVisible = false
+                    dismissMenu()
                 },
-            modifier = Modifier
-                .background(colorFactory.noteBackground)
+                modifier = Modifier
+                    .background(colorFactory.noteBackground)
             ) {
                 DropdownMenuItem(
                     content = {
-                        Text("Delete", color = colorFactory.noteTitle)
+                        Text(stringResource(Res.string.menu_delete_text), color = colorFactory.noteTitle)
                     },
                     onClick = {
                         detailedViewModel.deleteNote()
-                        menuVisible = false
+                        dismissMenu()
                     },
                     modifier = Modifier
                         .align(Alignment.End)
@@ -117,9 +148,9 @@ fun DetailedHeader(
                 DropdownMenuItem(
                     content = {
                         if(detailedViewModel.isPinned()){
-                            Text("Unpin", color = colorFactory.noteTitle)
+                            Text(stringResource(Res.string.menu_unpin_text), color = colorFactory.noteTitle)
                         }else{
-                            Text("Pin", color = colorFactory.noteTitle)
+                            Text(stringResource(Res.string.menu_pin_text), color = colorFactory.noteTitle)
                         }
                     },
                     onClick = {
@@ -128,18 +159,18 @@ fun DetailedHeader(
                         }else{
                             detailedViewModel.pinNote()
                         }
-                        menuVisible = false
+                        dismissMenu()
                     },
                     modifier = Modifier
                         .align(Alignment.End)
                 )
                 DropdownMenuItem(
                     content = {
-                        Text("Priority", color = colorFactory.noteTitle)
+                        Text(stringResource(Res.string.menu_priority_text), color = colorFactory.noteTitle)
                     },
                     onClick = {
                         priorityMenuVisible = true
-                        menuVisible = false
+                        dismissMenu()
                     },
                     modifier = Modifier
                         .align(Alignment.End)

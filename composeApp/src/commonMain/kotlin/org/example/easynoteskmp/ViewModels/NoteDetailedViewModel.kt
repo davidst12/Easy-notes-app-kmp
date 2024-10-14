@@ -1,10 +1,15 @@
 package org.example.easynoteskmp.ViewModels
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
+import easynoteskmp.composeapp.generated.resources.today
+import easynoteskmp.composeapp.generated.resources.yesterday
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
@@ -15,6 +20,7 @@ import kotlinx.datetime.toLocalDateTime
 import org.example.easynoteskmp.Objects.NoteForDisplay
 import org.example.easynoteskmp.Database.NotesRepository
 import org.example.easynoteskmp.Objects.toNoteForDisplay
+import org.jetbrains.compose.resources.stringResource
 
 class NoteDetailedViewModel(
     val noteRepository: NotesRepository
@@ -103,12 +109,13 @@ class NoteDetailedViewModel(
         currentNoteSelected = CurrentNote(loading = false, note = null)
     }
 
+    @Composable
     fun refactorDateString(date: LocalDate): String{
         val currentDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
-        return if(date == currentDate) "Today"
+        return if(date == currentDate) stringResource(Res.string.today)
         else if(date.dayOfYear+1 == currentDate.dayOfYear
             && date.month == currentDate.month
-            && date.year == currentDate.year) "Yesterday"
+            && date.year == currentDate.year) stringResource(Res.string.yesterday)
         else date.format(
             LocalDate.Format {
                 dayOfMonth()

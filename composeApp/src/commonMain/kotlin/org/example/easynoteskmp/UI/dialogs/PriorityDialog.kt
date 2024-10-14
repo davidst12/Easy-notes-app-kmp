@@ -30,8 +30,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.dialog_accept
+import easynoteskmp.composeapp.generated.resources.dialog_cancel
+import easynoteskmp.composeapp.generated.resources.dialog_priority_high_option
+import easynoteskmp.composeapp.generated.resources.dialog_priority_low_option
+import easynoteskmp.composeapp.generated.resources.dialog_priority_m_high_option
+import easynoteskmp.composeapp.generated.resources.dialog_priority_m_low_option
+import easynoteskmp.composeapp.generated.resources.dialog_priority_title
+import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
 import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
 import org.example.easynoteskmp.Theme.getColorScheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun priorityDialog(
@@ -46,7 +56,11 @@ fun priorityDialog(
 
     var selectedOption by remember { mutableStateOf(3-currentPriority) }
 
-    val priorityListText = listOf("High", "Medium-High", "Medium-Low", "Low")
+    val priorityListText = listOf(
+        stringResource(Res.string.dialog_priority_high_option),
+        stringResource(Res.string.dialog_priority_m_high_option),
+        stringResource(Res.string.dialog_priority_m_low_option),
+        stringResource(Res.string.dialog_priority_low_option))
 
     val colorList = listOf(
         Color.Red,
@@ -73,7 +87,7 @@ fun priorityDialog(
                     .padding(15.dp)
             ) {
                 Text(
-                    text = "Choose priority",
+                    text = stringResource(Res.string.dialog_priority_title),
                     fontSize = 24.sp,
                     color = colorFactory.popupText,
                     modifier = Modifier
@@ -121,7 +135,7 @@ fun priorityDialog(
                         .padding(top = 8.dp)
                 ){
                     Text(
-                        text = "Cancel",
+                        text = stringResource(Res.string.dialog_cancel),
                         fontSize = 16.sp,
                         color = colorFactory.icons,
                         modifier = Modifier
@@ -131,7 +145,7 @@ fun priorityDialog(
                             }
                     )
                     Text(
-                        text = "Accept",
+                        text = stringResource(Res.string.dialog_accept),
                         fontSize = 16.sp,
                         color = colorFactory.icons,
                         modifier = Modifier

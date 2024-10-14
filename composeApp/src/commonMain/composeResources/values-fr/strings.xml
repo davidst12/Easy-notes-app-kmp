@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Easy notes app</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="dialog_accept">Accepter</string>
+    <string name="dialog_cancel">Annuler</string>
+
+    <string name="dialog_theme_title">Choisir un thème</string>
+    <string name="dialog_font_size_title">Taille de la police</string>
+    <string name="dialog_priority_title">Choisissez la priorité</string>
+    <string name="dialog_order_title">Choisir l'ordre</string>
+    <string name="dialog_note_color_title">Choisissez une couleur</string>
+
+    <string name="dialog_theme_dark_option">Sombre</string>
+    <string name="dialog_theme_light_option">Lumière</string>
+    <string name="dialog_theme_system_option">Thème système</string>
+
+    <string name="dialog_font_small_option">Petit</string>
+    <string name="dialog_font_medium_option">Moyen</string>
+    <string name="dialog_font_large_option">Grand</string>
+
+    <string name="dialog_priority_high_option">Haut</string>
+    <string name="dialog_priority_m_high_option">Medium-Haut</string>
+    <string name="dialog_priority_m_low_option">Medium-Faible</string>
+    <string name="dialog_priority_low_option">Faible</string>
+
+    <string name="dialog_order_newest_first_option">Le plus récent en premier</string>
+    <string name="dialog_order_newest_last_option">Dernier le plus récent</string>
+    <string name="dialog_order_priority_first_option">Haute priorité en premier</string>
+    <string name="dialog_order_priority_last_option">Faible priorité en premier</string>
+
+    <string name="home_search_hint">Rechercher dans les notes</string>
+
+    <string name="detailed_created_text">Créé: </string>
+    <string name="detailed_edited_text">Édité: </string>
+    <string name="detailed_note_title_hint">Titre</string>
+    <string name="detailed_note_body_hint">Note</string>
+
+    <string name="yesterday">Hier</string>
+    <string name="today">Aujourd'hui</string>
+
+    <string name="menu_theme_text">Thème</string>
+    <string name="menu_pin_text">L' épingle</string>
+    <string name="menu_unpin_text">Désépingler</string>
+    <string name="menu_font_text">Taille de la police</string>
+    <string name="menu_order_text">Commande</string>
+    <string name="menu_delete_text">Supprimer</string>
+    <string name="menu_priority_text">Priorité</string>
+</resources>

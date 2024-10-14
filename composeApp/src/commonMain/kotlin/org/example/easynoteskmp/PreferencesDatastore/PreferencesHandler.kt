@@ -1,5 +1,6 @@
 package org.example.easynoteskmp.PreferencesDatastore
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -14,6 +15,8 @@ import kotlinx.coroutines.InternalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import org.example.easynoteskmp.Theme.ColorScheme
+import org.example.easynoteskmp.Theme.getColorScheme
 import org.example.easynoteskmp.UI.dialogs.TextSizeValue
 import org.example.easynoteskmp.Utils.OrderValues
 import org.example.easynoteskmp.Utils.ThemeValue
@@ -134,10 +137,16 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
     }
 
     fun getIfIsNormalGrid(): Boolean {
-        return preferencesData.normalNotesGrid!!
+        return preferencesData.normalNotesGrid ?: true
     }
 
     fun getNoteOrder(): OrderValues {
-        return preferencesData.notesOrganization!!
+        return preferencesData.notesOrganization ?: OrderValues.TIME_NEW_TO_OLD
+    }
+
+    @Composable
+    fun getColorFactory(): ColorScheme{
+        return getColorScheme(getTheme())
+
     }
 }

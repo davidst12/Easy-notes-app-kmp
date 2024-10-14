@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Easy notes app</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="dialog_accept">Accept</string>
+    <string name="dialog_cancel">Cancel</string>
+
+    <string name="dialog_theme_title">Choose theme</string>
+    <string name="dialog_font_size_title">Choose font size</string>
+    <string name="dialog_priority_title">Choose priority</string>
+    <string name="dialog_order_title">Choose order</string>
+    <string name="dialog_note_color_title">Choose a color</string>
+
+    <string name="dialog_theme_dark_option">Dark</string>
+    <string name="dialog_theme_light_option">Light</string>
+    <string name="dialog_theme_system_option">System theme</string>
+
+    <string name="dialog_font_small_option">Small</string>
+    <string name="dialog_font_medium_option">Medium</string>
+    <string name="dialog_font_large_option">Large</string>
+
+    <string name="dialog_priority_high_option">High</string>
+    <string name="dialog_priority_m_high_option">Medium-High</string>
+    <string name="dialog_priority_m_low_option">Medium-Low</string>
+    <string name="dialog_priority_low_option">Low</string>
+
+    <string name="dialog_order_newest_first_option">Newest first</string>
+    <string name="dialog_order_newest_last_option">Newest last</string>
+    <string name="dialog_order_priority_first_option">High priority first</string>
+    <string name="dialog_order_priority_last_option">Low priority first</string>
+
+    <string name="home_search_hint">Search in notes</string>
+
+    <string name="detailed_created_text">Created: </string>
+    <string name="detailed_edited_text">Edited: </string>
+    <string name="detailed_note_title_hint">Title</string>
+    <string name="detailed_note_body_hint">Note</string>
+
+    <string name="yesterday">Yesterday</string>
+    <string name="today">Today</string>
+
+    <string name="menu_theme_text">Theme</string>
+    <string name="menu_pin_text">Pin</string>
+    <string name="menu_unpin_text">Unpin</string>
+    <string name="menu_font_text">Font size</string>
+    <string name="menu_order_text">Order</string>
+    <string name="menu_delete_text">Delete</string>
+    <string name="menu_priority_text">Priority</string>
+</resources>

@@ -22,8 +22,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.dialog_accept
+import easynoteskmp.composeapp.generated.resources.dialog_cancel
+import easynoteskmp.composeapp.generated.resources.dialog_font_large_option
+import easynoteskmp.composeapp.generated.resources.dialog_font_medium_option
+import easynoteskmp.composeapp.generated.resources.dialog_font_size_title
+import easynoteskmp.composeapp.generated.resources.dialog_font_small_option
+import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
+import easynoteskmp.composeapp.generated.resources.today
 import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
 import org.example.easynoteskmp.Theme.getColorScheme
+import org.jetbrains.compose.resources.stringResource
 
 enum class TextSizeValue {SMALL, MEDIUM, LARGE}
 
@@ -58,7 +68,7 @@ fun fontSizeDialog(
                     .padding(15.dp)
             ) {
                 Text(
-                    text = "Choose font size",
+                    text = stringResource(Res.string.dialog_font_size_title),
                     fontSize = 24.sp,
                     color = colorFactory.popupText,
                     modifier = Modifier
@@ -78,9 +88,9 @@ fun fontSizeDialog(
                         )
                         Text(
                             text = when(it){
-                                TextSizeValue.SMALL -> "Small"
-                                TextSizeValue.MEDIUM -> "Medium"
-                                else -> "Large"
+                                TextSizeValue.SMALL -> stringResource(Res.string.dialog_font_small_option)
+                                TextSizeValue.MEDIUM -> stringResource(Res.string.dialog_font_medium_option)
+                                else -> stringResource(Res.string.dialog_font_large_option)
                             },
                             fontSize = 16.sp,
                             color = colorFactory.popupText,
@@ -99,7 +109,7 @@ fun fontSizeDialog(
                         .padding(top = 8.dp)
                 ){
                     Text(
-                        text = "Cancel",
+                        text = stringResource(Res.string.dialog_cancel),
                         fontSize = 16.sp,
                         color = colorFactory.icons,
                         modifier = Modifier
@@ -109,7 +119,7 @@ fun fontSizeDialog(
                             }
                     )
                     Text(
-                        text = "Accept",
+                        text = stringResource(Res.string.dialog_accept),
                         fontSize = 16.sp,
                         color = colorFactory.icons,
                         modifier = Modifier

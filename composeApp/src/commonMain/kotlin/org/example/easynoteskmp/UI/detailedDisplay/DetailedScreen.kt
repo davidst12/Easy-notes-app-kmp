@@ -26,11 +26,10 @@ fun DetailedScreen(
         detailedViewModel.getCurrentNode(noteId)
     }
 
-    val perfsHandler = PreferencesHandler.getInstance()
-    val colorFactory = getColorScheme(perfsHandler.getTheme())
+    val preferencesHandler = PreferencesHandler.getInstance()
+    val colorFactory = preferencesHandler.getColorFactory()
 
     val note: NoteForDisplay? = detailedViewModel.currentNoteSelected.note
-    println("DetailedScreen: note title: " + note?.title)
 
     val noteSaved = detailedViewModel.isNoteSaved
     val noteDeleted = detailedViewModel.isNoteDeleted

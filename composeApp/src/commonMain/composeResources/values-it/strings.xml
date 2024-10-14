@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Easy notes app</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="dialog_accept">Accettare</string>
+    <string name="dialog_cancel">Cancellare</string>
+
+    <string name="dialog_theme_title">Scegli il tema</string>
+    <string name="dialog_font_size_title">Scegli la dimensione del carattere</string>
+    <string name="dialog_priority_title">Scegli la priorità</string>
+    <string name="dialog_order_title">Scegli l'ordine</string>
+    <string name="dialog_note_color_title">Scegli un colore</string>
+
+    <string name="dialog_theme_dark_option">Buio</string>
+    <string name="dialog_theme_light_option">Leggero</string>
+    <string name="dialog_theme_system_option">Tema del sistema</string>
+
+    <string name="dialog_font_small_option">Piccolo</string>
+    <string name="dialog_font_medium_option">Medio</string>
+    <string name="dialog_font_large_option">Grande</string>
+
+    <string name="dialog_priority_high_option">Alto</string>
+    <string name="dialog_priority_m_high_option">Medio-Alto</string>
+    <string name="dialog_priority_m_low_option">Medio-Basso</string>
+    <string name="dialog_priority_low_option">Basso</string>
+
+    <string name="dialog_order_newest_first_option">Prima il più recente</string>
+    <string name="dialog_order_newest_last_option">Ultimo più recente</string>
+    <string name="dialog_order_priority_first_option">Prima la priorità alta</string>
+    <string name="dialog_order_priority_last_option">Prima la priorità bassa</string>
+
+    <string name="home_search_hint">Cerca nelle note</string>
+
+    <string name="detailed_created_text">Creato: </string>
+    <string name="detailed_edited_text">Modificato: </string>
+    <string name="detailed_note_title_hint">Titolo</string>
+    <string name="detailed_note_body_hint">Nota</string>
+
+    <string name="yesterday">Ieri</string>
+    <string name="today">Oggi</string>
+
+    <string name="menu_theme_text">Tema</string>
+    <string name="menu_pin_text">Il perno</string>
+    <string name="menu_unpin_text">Sbloccare</string>
+    <string name="menu_font_text">Dimensione del carattere</string>
+    <string name="menu_order_text">Ordine</string>
+    <string name="menu_delete_text">Eliminare</string>
+    <string name="menu_priority_text">Priorità</string>
+</resources>

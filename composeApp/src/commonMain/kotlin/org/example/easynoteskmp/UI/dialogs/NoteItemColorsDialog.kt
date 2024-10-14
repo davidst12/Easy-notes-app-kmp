@@ -31,6 +31,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.dialog_accept
+import easynoteskmp.composeapp.generated.resources.dialog_cancel
+import easynoteskmp.composeapp.generated.resources.dialog_note_color_title
+import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
 import org.example.easynoteskmp.ViewModels.NoteViewModel
 import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
 import org.example.easynoteskmp.Theme.getColorScheme
@@ -43,6 +48,7 @@ import org.example.easynoteskmp.Theme.noteTheme3Light
 import org.example.easynoteskmp.Theme.noteThemeDefaultDark
 import org.example.easynoteskmp.Theme.noteThemeDefaultLight
 import org.example.easynoteskmp.Utils.ThemeValue
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun noteItemColorsDialog(
@@ -84,7 +90,7 @@ fun noteItemColorsDialog(
                     .padding(15.dp)
             ) {
                 Text(
-                    text = "Choose a color",
+                    text = stringResource(Res.string.dialog_note_color_title),
                     fontSize = 24.sp,
                     color = colorFactory.popupText,
                     modifier = Modifier
@@ -147,7 +153,7 @@ fun noteItemColorsDialog(
                         .padding(top = 8.dp)
                 ){
                     Text(
-                        text = "Cancel",
+                        text = stringResource(Res.string.dialog_cancel),
                         fontSize = 16.sp,
                         color = colorFactory.icons,
                         modifier = Modifier
@@ -157,7 +163,7 @@ fun noteItemColorsDialog(
                             }
                     )
                     Text(
-                        text = "Accept",
+                        text = stringResource(Res.string.dialog_accept),
                         fontSize = 16.sp,
                         color = colorFactory.icons,
                         modifier = Modifier

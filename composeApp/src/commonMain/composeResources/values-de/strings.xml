@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Easy notes app</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="dialog_accept">Akzeptieren</string>
+    <string name="dialog_cancel">Stornieren</string>
+
+    <string name="dialog_theme_title">Thema</string>
+    <string name="dialog_font_size_title">Schriftgröße</string>
+    <string name="dialog_priority_title">Priorität</string>
+    <string name="dialog_order_title">Ordnen</string>
+    <string name="dialog_note_color_title">Farbe</string>
+
+    <string name="dialog_theme_dark_option">Dunkel</string>
+    <string name="dialog_theme_light_option">Licht</string>
+    <string name="dialog_theme_system_option">Systemthema</string>
+
+    <string name="dialog_font_small_option">Klein</string>
+    <string name="dialog_font_medium_option">Medium</string>
+    <string name="dialog_font_large_option">Groß</string>
+
+    <string name="dialog_priority_high_option">Hoch</string>
+    <string name="dialog_priority_m_high_option">Medium-Hoch</string>
+    <string name="dialog_priority_m_low_option">Medium-Niedrig</string>
+    <string name="dialog_priority_low_option">Niedrig</string>
+
+    <string name="dialog_order_newest_first_option">Neueste zuerst</string>
+    <string name="dialog_order_newest_last_option">Neueste zuletzt</string>
+    <string name="dialog_order_priority_first_option">Hohe Priorität zuerst</string>
+    <string name="dialog_order_priority_last_option">Niedrige Priorität zuerst</string>
+
+    <string name="home_search_hint">In Notizen suchen</string>
+
+    <string name="detailed_created_text">Erstellt: </string>
+    <string name="detailed_edited_text">Bearbeitet: </string>
+    <string name="detailed_note_title_hint">Titel</string>
+    <string name="detailed_note_body_hint">Notiz</string>
+
+    <string name="yesterday">Gestern</string>
+    <string name="today">Heute</string>
+
+    <string name="menu_theme_text">Thema</string>
+    <string name="menu_pin_text">Angepinnt</string>
+    <string name="menu_unpin_text">Nicht angepinnt</string>
+    <string name="menu_font_text">Schriftgröße</string>
+    <string name="menu_order_text">Ordnen</string>
+    <string name="menu_delete_text">Löschen</string>
+    <string name="menu_priority_text">Priorität</string>
+</resources>

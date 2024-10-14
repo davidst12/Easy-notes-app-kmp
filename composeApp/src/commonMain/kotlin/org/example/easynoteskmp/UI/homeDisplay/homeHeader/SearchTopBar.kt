@@ -1,4 +1,4 @@
-package org.example.easynoteskmp.UI.homeDisplay
+package org.example.easynoteskmp.UI.homeDisplay.homeHeader
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -25,7 +24,6 @@ import androidx.compose.material.Icon
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
@@ -35,7 +33,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -48,184 +45,34 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.dashboard
-import easynoteskmp.composeapp.generated.resources.keep_icon
-import easynoteskmp.composeapp.generated.resources.keep_off_icon
-import easynoteskmp.composeapp.generated.resources.palette_icon
-import easynoteskmp.composeapp.generated.resources.priority_high
+import easynoteskmp.composeapp.generated.resources.dialog_accept
+import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
+import easynoteskmp.composeapp.generated.resources.home_search_hint
+import easynoteskmp.composeapp.generated.resources.menu_font_text
+import easynoteskmp.composeapp.generated.resources.menu_order_text
+import easynoteskmp.composeapp.generated.resources.menu_theme_text
 import easynoteskmp.composeapp.generated.resources.view_agenda
-import org.example.easynoteskmp.ViewModels.NoteViewModel
-import org.example.easynoteskmp.Theme.ColorScheme
 import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import org.example.easynoteskmp.Theme.ColorScheme
 import org.example.easynoteskmp.UI.dialogs.fontSizeDialog
-import org.example.easynoteskmp.UI.dialogs.noteItemColorsDialog
 import org.example.easynoteskmp.UI.dialogs.orderDialog
-import org.example.easynoteskmp.UI.dialogs.priorityDialog
 import org.example.easynoteskmp.UI.dialogs.themeDialog
 import org.example.easynoteskmp.Utils.OrderValues
+import org.example.easynoteskmp.ViewModels.NoteViewModel
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
 @Composable
-fun HomeHeader(
-    viewModel: NoteViewModel,
-    colorFactory: ColorScheme
-){
-
-    val highlightEvent = viewModel.highlightEvent
-
-    if(viewModel.isAnyNoteHighlighted()){
-        highlightTopBar(viewModel, colorFactory)
-    }else{
-        searchTopBar(viewModel, colorFactory)
-    }
-
-}
-
-@Composable
-fun highlightTopBar(
-    viewModel: NoteViewModel,
-    colorFactory: ColorScheme
-){
-
-    var notePaletteMenuVisible by remember { mutableStateOf(false) }
-    var priorityMenuVisible by remember { mutableStateOf(false) }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(90.dp)
-            .padding(
-                start = 12.dp,
-                end = 12.dp,
-                top = 16.dp,
-                bottom = 16.dp),
-        horizontalArrangement = Arrangement.Start,
-        verticalAlignment = Alignment.CenterVertically
-    ){
-        Box(
-            modifier = Modifier
-                .wrapContentWidth()
-                .size(40.dp)
-                .background(color = Color.Transparent, shape = CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = Icons.Filled.Clear,
-                "",
-                modifier = Modifier
-                    .size(28.dp)
-                    .clickable {
-                        viewModel.clearHighlightedList()
-                    },
-                tint = colorFactory.icons,
-            )
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .size(40.dp)
-                .background(color = Color.Transparent, shape = CircleShape)
-                .padding(end = 6.dp),
-            horizontalArrangement = Arrangement.End,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if(viewModel.isJustOneNoteHighlighted()){
-                Icon(
-                    imageVector = vectorResource(Res.drawable.palette_icon),
-                    "",
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clickable {
-                            notePaletteMenuVisible = true
-                        }
-                        .rotate(45.0f),
-                    tint = colorFactory.icons,
-                )
-                Spacer(modifier = Modifier.size(24.dp))
-                Icon(
-                    imageVector = vectorResource(Res.drawable.priority_high),
-                    "",
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clickable {
-                            priorityMenuVisible = true
-                        },
-                    tint = colorFactory.icons,
-                )
-            }
-            if(viewModel.isAllHighlightedNotesPinned()){
-                Spacer(modifier = Modifier.size(24.dp))
-                Icon(
-                    imageVector = vectorResource(Res.drawable.keep_off_icon),
-                    "",
-                    modifier = Modifier
-                        .size(30.dp)
-                        .clickable {
-                            viewModel.unpinHighlightedNotes()
-                            viewModel.clearHighlightedList()
-                        }
-                        .rotate(45.0f),
-                    tint = colorFactory.icons,
-                )
-            }else if(viewModel.isAllHighlightedNotesNotPinned()){
-                Spacer(modifier = Modifier.size(24.dp))
-                Icon(
-                    imageVector = vectorResource(Res.drawable.keep_icon),
-                    "",
-                    modifier = Modifier
-                        .size(28.dp)
-                        .clickable {
-                            viewModel.pinHighlightedNotes()
-                            viewModel.clearHighlightedList()
-                        }
-                        .rotate(45.0f),
-                    tint = colorFactory.icons,
-                )
-            }
-
-            Spacer(modifier = Modifier.size(24.dp))
-            Icon(
-                imageVector = Icons.Filled.Delete,
-                "",
-                modifier = Modifier
-                    .size(28.dp)
-                    .clickable {
-                        viewModel.deleteHighlightNotes()
-                        viewModel.clearHighlightedList()
-                    },
-                tint = colorFactory.icons,
-            )
-        }
-    }
-    if(notePaletteMenuVisible){
-        noteItemColorsDialog(
-            { notePaletteMenuVisible = false
-                viewModel.clearHighlightedList()},
-            viewModel
-        )
-    }
-    if(priorityMenuVisible){
-        priorityDialog(
-            {priorityMenuVisible = false
-                viewModel.clearHighlightedList()},
-            {prioritySelected: Int -> viewModel.updateHighlightedNotePriority(prioritySelected)
-                viewModel.clearHighlightedList()},
-            viewModel.noteIdHighlighted.first().priority
-        )
-    }
-}
-
-@Composable
 fun searchTopBar(
-    viewModel: NoteViewModel,
-    colorFactory: ColorScheme
-){
+    viewModel: NoteViewModel, ){
 
     var homeMenuVisible by remember { mutableStateOf(false) }
     var openThemeDialog by remember { mutableStateOf(false) }
     var openTextSizeValue by remember { mutableStateOf(false) }
     var openOrderDialog by remember { mutableStateOf(false) }
 
-    val perfsHandler = PreferencesHandler.getInstance()
+    val preferencesHandler = PreferencesHandler.getInstance()
+    val colorFactory = preferencesHandler.getColorFactory()
 
     Row(
         modifier = Modifier
@@ -239,7 +86,7 @@ fun searchTopBar(
         horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically
     ){
-        SearchBar("Search in notes", viewModel = viewModel, colorFactory = colorFactory)
+        SearchBar(stringResource(Res.string.home_search_hint), viewModel = viewModel, colorFactory = colorFactory)
         Spacer(modifier = Modifier
             .size(5.dp)
         )
@@ -258,7 +105,7 @@ fun searchTopBar(
             ) {
                 Spacer(modifier = Modifier.padding(start = 4.dp))
                 Icon(
-                    imageVector = if(perfsHandler.getIfIsNormalGrid()){
+                    imageVector = if(preferencesHandler.getIfIsNormalGrid()){
                         vectorResource(Res.drawable.dashboard)
                     }else{
                         vectorResource(Res.drawable.view_agenda)
@@ -268,7 +115,7 @@ fun searchTopBar(
                         .wrapContentSize()
                         .size(32.dp)
                         .clickable {
-                            perfsHandler.saveNotesColumGrid()
+                            preferencesHandler.saveNotesColumGrid()
                             viewModel.clearHighlightedList()
                         },
                     tint = colorFactory.icons,
@@ -312,7 +159,7 @@ fun searchTopBar(
             ) {
                 DropdownMenuItem(
                     content = {
-                        Text("Theme",
+                        Text(stringResource(Res.string.menu_theme_text),
                             color = colorFactory.noteTitle)
                     },
                     onClick = {
@@ -324,7 +171,7 @@ fun searchTopBar(
                 )
                 DropdownMenuItem(
                     content = {
-                        Text("Font size",
+                        Text(stringResource(Res.string.menu_font_text),
                             color = colorFactory.noteTitle)
                     },
                     onClick = {
@@ -336,7 +183,7 @@ fun searchTopBar(
                 )
                 DropdownMenuItem(
                     content = {
-                        Text("Order",
+                        Text(stringResource(Res.string.menu_order_text),
                             color = colorFactory.noteTitle)
                     },
                     onClick = {
@@ -365,7 +212,7 @@ fun searchTopBar(
         orderDialog(
             {openOrderDialog = false},
             {
-                newOrder: OrderValues ->
+                    newOrder: OrderValues ->
                 viewModel.newOrder(newOrder)
             }
         )

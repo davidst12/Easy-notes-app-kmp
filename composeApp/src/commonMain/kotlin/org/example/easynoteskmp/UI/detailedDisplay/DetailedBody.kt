@@ -25,11 +25,16 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.detailed_note_body_hint
+import easynoteskmp.composeapp.generated.resources.detailed_note_title_hint
+import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
 import org.example.easynoteskmp.Objects.NoteForDisplay
 import org.example.easynoteskmp.ViewModels.NoteDetailedViewModel
 import org.example.easynoteskmp.Theme.ColorScheme
 import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
 import org.example.easynoteskmp.Theme.getNoteItemTheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun DetailedBody(
@@ -52,13 +57,10 @@ fun DetailedNoteItem(
     var titleText by remember { mutableStateOf(TextFieldValue(note?.title ?: "")) }
     var bodyText by remember { mutableStateOf(TextFieldValue(note?.body ?: "")) }
 
-    println("DetailedNoteItem: noteTtitle: " + note?.title)
-    println("DetailedNoteItem: noteTtitle: " + titleText)
-
     val fontSize = PreferencesHandler.getInstance().getFontSizeMultiplier()
 
-    val perfsHandler = PreferencesHandler.getInstance()
-    val appTheme = perfsHandler.getTheme()
+    val preferencesHandler = PreferencesHandler.getInstance()
+    val appTheme = preferencesHandler.getTheme()
     val noteTheme = getNoteItemTheme(note!!.noteTheme, appTheme)
 
     Card(
@@ -98,7 +100,7 @@ fun DetailedNoteItem(
                 decorationBox = { innerTextField ->
                     if (titleText.text.isEmpty()) {
                         Text(
-                            text = "Title",
+                            text = stringResource(Res.string.detailed_note_title_hint),
                             color = colorFactory.noteHintText.copy(alpha = 0.5f),
                             fontSize = 30.sp * fontSize,
                             fontWeight = FontWeight.SemiBold,
@@ -126,7 +128,7 @@ fun DetailedNoteItem(
                 decorationBox = { innerTextField ->
                     if (bodyText.text.isEmpty()) {
                         Text(
-                            text = "Note",
+                            text = stringResource(Res.string.detailed_note_body_hint),
                             color = colorFactory.noteHintText.copy(alpha = 0.5f),
                             fontSize = 20.sp * fontSize,
                         )

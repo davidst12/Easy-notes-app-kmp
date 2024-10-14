@@ -1,59 +1,65 @@
-@file:OptIn(ExperimentalMaterialApi::class)
+package org.example.easynoteskmp.UI.homeDisplay.homeBody
 
-package org.example.easynoteskmp.UI.homeDisplay
-
+import androidx.compose.animation.Animatable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
-import androidx.compose.foundation.lazy.staggeredgrid.items
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.DismissDirection
 import androidx.compose.material.DismissValue
-import androidx.compose.material.Divider
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.FractionalThreshold
 import androidx.compose.material.Icon
+import androidx.compose.material.IconButton
+import androidx.compose.material.Surface
 import androidx.compose.material.SwipeToDismiss
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.rememberDismissState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import easynoteskmp.composeapp.generated.resources.Res
@@ -62,180 +68,139 @@ import kotlinx.coroutines.launch
 import org.example.easynoteskmp.Objects.NoteForDisplay
 import org.example.easynoteskmp.Objects.toNoteForDatabase
 import org.example.easynoteskmp.Objects.toNoteForDisplay
-import org.example.easynoteskmp.ViewModels.NoteViewModel
-import org.example.easynoteskmp.Theme.ColorScheme
 import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import org.example.easynoteskmp.Theme.ColorScheme
 import org.example.easynoteskmp.Theme.getNoteItemTheme
+import org.example.easynoteskmp.ViewModels.NoteViewModel
 import org.jetbrains.compose.resources.vectorResource
+import kotlin.math.roundToInt
 
 @Composable
-fun HomeBody(
+fun swipe2(
+    noteForDisplay : NoteForDisplay,
     navToDetailedNote : (noteId: Int) -> Unit,
     viewModel: NoteViewModel,
     colorFactory: ColorScheme
 ){
-
-    println("HomeBody created")
-    val notesList = viewModel.listState.noteList
-    println("HomeBody created -> notesList size = " + notesList.size)
-    val filteredPinnedList = viewModel.listPinnedFiltered
-    val filteredNotPinnedList = viewModel.listNotPinnedFiltered
-    val pinnedList = viewModel.listPinned
-    val notPinnedList = viewModel.listNotPinned
-    val userIsSearching = viewModel.isSearching
-    val filteredListHasChange = viewModel.filteredListHasChange
-    val event = viewModel.highlightEvent
-
-    val perfsHandler = PreferencesHandler.getInstance()
-    val normalGrid = perfsHandler.getIfIsNormalGrid()
-    val event2 = perfsHandler.preferencesChangeEvent
-    //viewModel.newOrder(notesOrder)
-    //println("New order = "+notesOrder.name)
-
-    val notesOrder = perfsHandler.getNoteOrder()
-    viewModel.newOrder(notesOrder) //--> Desde el dialog
-    val currentPinnedList = viewModel.currentListPinned
-    val currentNotPinnedList = viewModel.currentListNotPinned
-
-    if(normalGrid){
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .wrapContentHeight()
-                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 8.dp)
-                .clickable(
-                    interactionSource = MutableInteractionSource(),
-                    indication = null,
-                    onClick = {viewModel.clearHighlightedList()}
-                ),
-            verticalArrangement = Arrangement.Top,
-            horizontalAlignment = Alignment.Start
-        ){
-            if(viewModel.areTherePinnedNotes()){
-                if(userIsSearching){
-                    itemsIndexed(
-                        filteredPinnedList,
-                        key = {i, it -> it.id}
-                    ){ i, note ->
-                        //NoteItem(note, navToDetailedNote, viewModel, colorFactory)
-                        swipe(note, navToDetailedNote, viewModel, colorFactory)
-                        if (i == filteredPinnedList.lastIndex){
-                            Divider(
-                                modifier = Modifier
-                                    .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
-                                color = colorFactory.noteBackground)
-                        }
-                    }
-                }else{
-                    itemsIndexed(
-                        currentPinnedList,
-                        key = {i, it -> it.id}
-                    ){ i, note ->
-                        //NoteItem(note, navToDetailedNote, viewModel, colorFactory)
-                        swipe(note, navToDetailedNote, viewModel, colorFactory)
-                        if (i == pinnedList.lastIndex){
-                            Divider(
-                                modifier = Modifier
-                                    .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
-                                color = colorFactory.noteBackground)
-                        }
-                    }
-                }
-            }
-            if(userIsSearching){
-                items(
-                    filteredNotPinnedList,
-                    key = {it -> it.id}
-                ){ note ->
-                    //NoteItem(note, navToDetailedNote, viewModel, colorFactory)
-                    swipe(note, navToDetailedNote, viewModel, colorFactory)
-                }
-            }else{
-                items(
-                    currentNotPinnedList,
-                    key = {it -> it.id}
-                ){note ->
-                    //NoteItem(note, navToDetailedNote, viewModel, colorFactory)
-                    swipe(note, navToDetailedNote, viewModel, colorFactory)
-                }
-            }
-        }
-    }else{
-        val list = if (userIsSearching) filteredPinnedList + filteredNotPinnedList
-        else currentPinnedList + currentNotPinnedList
-        LazyVerticalStaggeredGrid(
-            columns = StaggeredGridCells.Fixed(2),
-            modifier = Modifier
-                .fillMaxWidth()
-                .wrapContentHeight()
-                .padding(start = 16.dp, end = 16.dp, bottom = 16.dp, top = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            items(list){ note->
-                NoteItem(note, navToDetailedNote, viewModel, colorFactory)
-            }
-        }
-    }
-}
-
-@Composable
-fun swipe(noteForDisplay : NoteForDisplay,
-          navToDetailedNote : (noteId: Int) -> Unit,
-          viewModel: NoteViewModel,
-          colorFactory: ColorScheme
-)
-{
-    val dismissState = rememberDismissState()
+    var deleteIconWidth by remember { mutableFloatStateOf(0f) }
+    val offset = remember { androidx.compose.animation.core.Animatable(initialValue = 0f) }
     val scope = rememberCoroutineScope()
 
-    println("Dismiss state (noteId = ${noteForDisplay.title}) !! = "+dismissState.currentValue)
-
-    if(dismissState.currentValue == DismissValue.DismissedToEnd
-        || dismissState.currentValue == DismissValue.DismissedToStart){
-        viewModel.deleteNote(noteForDisplay)
-        scope.launch {
-            dismissState.reset()
-        }
-    }
-    if(dismissState.offset.value>0f){viewModel.clearHighlightedList()}
-
-    SwipeToDismiss(
-        state = dismissState,
+    Box(
         modifier = Modifier
-            .padding(vertical = Dp(1f)),
-        directions = setOf(
-            DismissDirection.StartToEnd,
-            DismissDirection.EndToStart
-        ),
-        dismissThresholds = { direction ->
-            FractionalThreshold(0.7f)
-        },
-        background = {
-            val icon = Icons.Default.Delete
-            val alignment = when (dismissState.dismissDirection) {
-                DismissDirection.StartToEnd -> Alignment.CenterStart
-                DismissDirection.EndToStart -> Alignment.CenterEnd
-                else-> Alignment.Center
+            .fillMaxWidth()
+            .height(IntrinsicSize.Min)
+            .background(Color.Transparent)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Transparent),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Box(
+                modifier = Modifier
+                    .wrapContentWidth()
+                    .fillMaxHeight()
+                    .padding(top = 8.dp, bottom = 8.dp, end = 8.dp)
+                    .clip(shape = RoundedCornerShape(15.dp))
+                    .onSizeChanged {
+                        deleteIconWidth = it.width.toFloat()
+                    }
+            ){
+                IconButton(
+                    onClick = {viewModel.deleteNote(noteForDisplay)},
+                    modifier = Modifier
+                        .wrapContentWidth()
+                        .fillMaxHeight()
+                        .padding(end = 8.dp)
+                        .clip(shape = RoundedCornerShape(15.dp))
+                        .background(colorFactory.searchBarBackground)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Delete,
+                        contentDescription = "",
+                        tint = Color.Red,
+                        modifier = Modifier
+                            .scale(1.5f)
+                            .padding(start = 24.dp, end = 24.dp)
+                    )
+                }
             }
             Box(
-                Modifier
-                    .fillMaxSize()
-                    .padding(top = 8.dp, bottom = 8.dp, start = 16.dp, end = 16.dp)
-                    .background(Color.Transparent),
-                contentAlignment = alignment
-            ) {
-                Icon(
-                    icon,
-                    contentDescription = "Delete Icon",
-                    modifier = Modifier.scale(1.2f),
-                    tint = colorFactory.icons
-                )
+                modifier = Modifier
+                    .wrapContentWidth()
+                    .fillMaxHeight()
+                    .padding(top = 8.dp, bottom = 8.dp, start = 8.dp)
+                    .clip(shape = RoundedCornerShape(15.dp))
+                    .onSizeChanged {
+                        deleteIconWidth = it.width.toFloat()
+                    }
+            ){
+                IconButton(
+                    onClick = {viewModel.deleteNote(noteForDisplay)},
+                    modifier = Modifier
+                        .wrapContentWidth()
+                        .fillMaxHeight()
+                        .padding(start = 8.dp)
+                        .clip(shape = RoundedCornerShape(15.dp))
+                        .background(colorFactory.searchBarBackground)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Delete,
+                        contentDescription = "",
+                        tint = Color.Red,
+                        modifier = Modifier
+                            .scale(1.5f)
+                            .padding(start = 24.dp, end = 24.dp)
+                    )
+                }
             }
-        },
-        dismissContent = {
+        }
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Transparent)
+                .offset { IntOffset(offset.value.roundToInt(), 0) }
+                .pointerInput(deleteIconWidth) {
+                    detectHorizontalDragGestures(
+                        onHorizontalDrag = { _, dragAmount ->
+                            viewModel.clearHighlightedList()
+                            scope.launch {
+                                val newOffset = (offset.value+dragAmount)
+                                    .coerceIn(-deleteIconWidth, deleteIconWidth)
+                                offset.snapTo(newOffset)
+                            }
+                        },
+                        onDragEnd = {
+                            when {
+                                 offset.value >= deleteIconWidth * 0.75f -> {
+                                    scope.launch {
+                                        offset.animateTo(deleteIconWidth)
+                                    }
+                                }
+                                (offset.value <= -deleteIconWidth * 0.75f &&
+                                        offset.value <= 0 )-> {
+                                    scope.launch {
+                                        offset.animateTo(-deleteIconWidth)
+                                    }
+                                }
+                                else -> {
+                                    scope.launch {
+                                        offset.animateTo(0f)
+                                    }
+                                }
+                            }
+                        }
+                    )
+                },
+            color = Color.Transparent
+        ) {
             NoteItem(noteForDisplay, navToDetailedNote, viewModel, colorFactory)
         }
-    )
+    }
+
 }
 
 // Note
@@ -272,6 +237,7 @@ fun NoteItem(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(max = 300.dp)
+            .background(Color.Transparent)
             .padding(top = 8.dp, bottom = 8.dp)
             .combinedClickable(
                 onClick = {
@@ -284,7 +250,7 @@ fun NoteItem(
                     }else{
                         navToDetailedNote(note.id)
                     }
-                          },
+                },
                 onLongClick = {
                     viewModel.onNoteHighlighted(note)
                 },
@@ -308,6 +274,7 @@ fun NoteItem(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 220.dp)
+                    .background(Color.Transparent)
             ) {
                 if(note.title.isNotEmpty()){
                     Text(
@@ -335,7 +302,8 @@ fun NoteItem(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .wrapContentHeight(),
+                    .wrapContentHeight()
+                    .background(Color.Transparent),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.End
             ){
@@ -349,13 +317,15 @@ fun NoteItem(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .wrapContentHeight()
+                .height(IntrinsicSize.Max)
+                .background(Color.Transparent)
                 .padding(6.dp),
             contentAlignment = Alignment.CenterEnd
         ){
             Column(
                 modifier = Modifier
-                    .wrapContentHeight()
+                    .fillMaxHeight()
+                    .background(Color.Transparent)
                     .width(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -387,4 +357,3 @@ fun NoteItem(
         }
     }
 }
-

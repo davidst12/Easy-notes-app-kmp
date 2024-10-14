@@ -12,9 +12,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.detailed_created_text
+import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
 import kotlinx.datetime.LocalDate
 import org.example.easynoteskmp.ViewModels.NoteDetailedViewModel
 import org.example.easynoteskmp.Theme.ColorScheme
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun DetailedBottom(
@@ -38,7 +42,7 @@ fun DetailedBottom(
             .wrapContentSize()
         ){
             Text(
-                text = "Created: " + viewModel.refactorDateString(createdDate),
+                text = stringResource(Res.string.detailed_created_text) + viewModel.refactorDateString(createdDate),
                 color = colorFactory.noteDate
             )
         }
