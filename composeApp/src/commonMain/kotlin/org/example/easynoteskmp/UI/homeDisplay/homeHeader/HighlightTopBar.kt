@@ -148,7 +148,6 @@ fun highlightTopBar(
                     .size(28.dp)
                     .clickable {
                         viewModel.deleteHighlightNotes()
-                        viewModel.clearHighlightedList()
                     },
                 tint = colorFactory.icons,
             )

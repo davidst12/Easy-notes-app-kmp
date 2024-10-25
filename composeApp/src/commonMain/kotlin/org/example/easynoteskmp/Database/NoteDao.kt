@@ -21,6 +21,9 @@ interface NoteDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addNewNote(note: Note)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun addNewNotes(vararg notes: Note)
+
     @Update()
     suspend fun updateNote(note: Note)
 

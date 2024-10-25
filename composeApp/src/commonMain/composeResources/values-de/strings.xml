@@ -47,4 +47,9 @@
     <string name="menu_order_text">Ordnen</string>
     <string name="menu_delete_text">Löschen</string>
     <string name="menu_priority_text">Priorität</string>
+
+    <string name="snackbar_deleted_title_text">Notiz gelöscht</string>
+    <string name="snackbar_deleted_action_text">Rückgängig machen</string>
+
+    <string name="cancel_keyboard_text">Abbrechen</string>
 </resources>

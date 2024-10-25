@@ -11,6 +11,10 @@ class NotesRepository(val notesDao: NoteDao) {
         notesDao.addNewNote(note.toNoteForDatabase())
     }
 
+    suspend fun addNotes(noteList: List<Note>){
+        notesDao.addNewNotes(*noteList.toTypedArray())
+    }
+
     suspend fun getNote(noteId : Int): Note? {
         return notesDao.getNoteById(noteId)
     }

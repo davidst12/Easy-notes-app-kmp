@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,7 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.cancel_keyboard_text
 import easynoteskmp.composeapp.generated.resources.detailed_edited_text
 import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
 import easynoteskmp.composeapp.generated.resources.menu_delete_text
@@ -37,6 +40,7 @@ import kotlinx.datetime.LocalDate
 import org.example.easynoteskmp.ViewModels.NoteDetailedViewModel
 import org.example.easynoteskmp.Theme.ColorScheme
 import org.example.easynoteskmp.UI.dialogs.priorityDialog
+import org.example.easynoteskmp.isIosSystem
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -60,6 +64,10 @@ fun detailedTopBar(
     navToHome : () -> Unit,
     showMenu : () -> Unit,
 ){
+
+    val titleEditTextIsFocused = detailedViewModel.titleEditTextIsFocused
+    val bodyEditTextIsFocused = detailedViewModel.bodyEditTextIsFocused
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -92,6 +100,16 @@ fun detailedTopBar(
                 color = colorFactory.noteDate
             )
         }
+        if(isIosSystem() && (titleEditTextIsFocused || bodyEditTextIsFocused)){
+            Text(
+                text = stringResource(Res.string.cancel_keyboard_text),
+                color = colorFactory.icons,
+                modifier = Modifier
+                    .clickable {
+                        detailedViewModel.keyboardMustBeClosed(true)
+                    }
+            )
+        }
         Icon(
             imageVector = Icons.Filled.MoreVert,
             "",
@@ -100,6 +118,7 @@ fun detailedTopBar(
                 .size(32.dp)
                 .clickable {
                     showMenu()
+                    detailedViewModel.keyboardMustBeClosed(true)
                 },
             tint = colorFactory.icons
         )

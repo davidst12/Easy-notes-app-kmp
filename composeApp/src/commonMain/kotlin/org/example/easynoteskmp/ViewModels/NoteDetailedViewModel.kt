@@ -19,6 +19,8 @@ import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 import org.example.easynoteskmp.Objects.NoteForDisplay
 import org.example.easynoteskmp.Database.NotesRepository
+import org.example.easynoteskmp.Objects.Note
+import org.example.easynoteskmp.Objects.toNoteForDatabase
 import org.example.easynoteskmp.Objects.toNoteForDisplay
 import org.jetbrains.compose.resources.stringResource
 
@@ -39,6 +41,20 @@ class NoteDetailedViewModel(
 
     var isNoteDeleted by mutableStateOf(false)
         private set
+
+    var noteJustDeleted by mutableStateOf(false)
+        private set
+
+    var keyboardMustBeClosed by mutableStateOf(false)
+        private set
+
+    var titleEditTextIsFocused by mutableStateOf(false)
+        private set
+
+    var bodyEditTextIsFocused by mutableStateOf(false)
+        private set
+
+    private var cachedNote: Note? = null
 
     init {
         println("NoteDetailedViewModel init")
@@ -95,11 +111,14 @@ class NoteDetailedViewModel(
     }
 
     fun deleteNote(){
+        println("QQQQQQQQ detailed: deleted: "+currentNoteSelected.note!!.title)
         viewModelScope.launch {
             currentNoteSelected.loading = true
             noteRepository.deleteNote(currentNoteSelected.note!!)
+            saveToCacheDeletedNote(currentNoteSelected.note!!.toNoteForDatabase())
             currentNoteSelected = CurrentNote(loading = false, note = null)
             isNoteDeleted = true
+            noteJustDeleted = true
         }
     }
 
@@ -144,5 +163,37 @@ class NoteDetailedViewModel(
         viewModelScope.launch {
             noteRepository.updateNote(currentNoteSelected.note!!)
         }
+    }
+
+    fun saveToCacheDeletedNote(noteDeleted: Note){
+        cachedNote = noteDeleted
+    }
+
+    suspend fun undoDeleteAction(){
+        viewModelScope.launch {
+            if(cachedNote != null){
+                noteRepository.addNotes(listOf(cachedNote!!))
+            }
+        }
+    }
+
+    fun resetDeletedNoteAction() {
+        noteJustDeleted = false
+    }
+
+    fun resetCachedNote() {
+        cachedNote = null
+    }
+
+    fun keyboardMustBeClosed(value: Boolean){
+        keyboardMustBeClosed = value
+    }
+
+    fun titleEditTextIsFocused(value: Boolean){
+        titleEditTextIsFocused = value
+    }
+
+    fun bodyEditTextIsFocused(value: Boolean){
+        bodyEditTextIsFocused = value
     }
 }

@@ -20,6 +20,7 @@ import kotlinx.datetime.toLocalDateTime
 import org.example.easynoteskmp.Objects.Note
 import org.example.easynoteskmp.Objects.NoteForDisplay
 import org.example.easynoteskmp.Database.NotesRepository
+import org.example.easynoteskmp.Objects.toNoteForDatabase
 import org.example.easynoteskmp.Objects.toNoteForDisplay
 import org.example.easynoteskmp.Utils.OrderValues
 import org.jetbrains.compose.resources.stringResource
@@ -27,6 +28,9 @@ import org.jetbrains.compose.resources.stringResource
 class NoteViewModel(
     val noteRepository: NotesRepository
 ): ViewModel() {
+
+    var initialListEvent by mutableStateOf(false)
+        private set
 
     data class ListState(
         var loading: Boolean = false,
@@ -59,6 +63,9 @@ class NoteViewModel(
     var isSearching by mutableStateOf(false)
         private set
 
+    var noteJustDeleted by mutableStateOf(false)
+        private set
+
     private var filterWord : String? = null
 
     var noteIdHighlighted = mutableListOf<Note>()
@@ -67,6 +74,8 @@ class NoteViewModel(
         private set
 
     var currentNoteOrder = OrderValues.TIME_NEW_TO_OLD
+
+    private var cachedNotes: List<Note>? = null
 
     init {
 
@@ -86,7 +95,14 @@ class NoteViewModel(
                     listState = ListState(false, emptyList<NoteForDisplay>())
                 }
                 handlePinnedLists()
+                handleInitialListEvent()
             }
+        }
+    }
+
+    private fun handleInitialListEvent(){
+        if (!initialListEvent){
+            initialListEvent = true
         }
     }
 
@@ -140,7 +156,7 @@ class NoteViewModel(
     }
 
     private fun highlightEvent(){
-        print("highlightEvent")
+        println("highlightEvent")
         highlightEvent = !highlightEvent
     }
 
@@ -148,7 +164,10 @@ class NoteViewModel(
         if(noteIdHighlighted.isNotEmpty()){
             viewModelScope.launch {
                 noteRepository.deleteNotes(noteIdHighlighted.toList())
+                saveToCacheDeletedNote(noteIdHighlighted.toList())
                 highlightEvent
+                noteJustDeleted = true
+                clearHighlightedList()
             }
         }
     }
@@ -238,8 +257,11 @@ class NoteViewModel(
     }
 
     fun deleteNote(note: NoteForDisplay){
+        println("QQQQQQQQ: deleted: "+note.title)
         viewModelScope.launch {
+            saveToCacheDeletedNote(listOf(note.toNoteForDatabase()))
             noteRepository.deleteNote(note)
+            noteJustDeleted = true
         }
     }
 
@@ -322,6 +344,29 @@ class NoteViewModel(
         }
         println("New order: P-L-H: "+currentListNotPinned)
         highlightEvent()
+    }
+
+    fun saveToCacheDeletedNote(noteDeleted: List<Note>){
+        println("DeletedAction - saveToCacheDeletedNote: "+noteDeleted.size)
+        cachedNotes = noteDeleted
+    }
+
+    fun undoDeleteAction(){
+        viewModelScope.launch {
+            if(cachedNotes != null){
+                println("DeletedAction - undoDeleteAction: "+cachedNotes!!.first().title)
+                noteRepository.addNotes(cachedNotes!!)
+            }
+        }
+    }
+
+    fun resetDeletedNoteAction() {
+        println("DeletedAction - resetDeletedNoteAction: ")
+        noteJustDeleted = false
+    }
+
+    fun resetCachedNote() {
+        cachedNotes = null
     }
 
 }

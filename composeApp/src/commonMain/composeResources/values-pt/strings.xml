@@ -47,4 +47,9 @@
     <string name="menu_order_text">Ordem</string>
     <string name="menu_delete_text">Excluir</string>
     <string name="menu_priority_text">Prioridade</string>
+
+    <string name="snackbar_deleted_title_text">Nota excluída</string>
+    <string name="snackbar_deleted_action_text">Desfazer</string>
+
+    <string name="cancel_keyboard_text">Cancelar</string>
 </resources>

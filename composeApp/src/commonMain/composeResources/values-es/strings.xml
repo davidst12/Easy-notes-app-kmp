@@ -47,4 +47,9 @@
     <string name="menu_order_text">Orden</string>
     <string name="menu_delete_text">Borrar</string>
     <string name="menu_priority_text">Prioridad</string>
+
+    <string name="snackbar_deleted_title_text">Nota eliminada</string>
+    <string name="snackbar_deleted_action_text">Deshacer</string>
+
+    <string name="cancel_keyboard_text">Cancelar</string>
 </resources>

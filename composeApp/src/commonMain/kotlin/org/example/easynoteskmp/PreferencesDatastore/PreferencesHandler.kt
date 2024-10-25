@@ -62,6 +62,7 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
             }.collect{
                 preferencesData = it
                 onPreferencesValuesChange()
+                println("bbb collect -> ${preferencesData.theme}")
             }
         }
     }

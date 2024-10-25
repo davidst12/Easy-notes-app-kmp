@@ -59,6 +59,8 @@ fun normalGrid(
     navToDetailedNote : (noteId: Int) -> Unit,
 ) {
 
+    println("normalGrid created")
+
     val filteredPinnedList = viewModel.listPinnedFiltered
     val filteredNotPinnedList = viewModel.listNotPinnedFiltered
     val pinnedList = viewModel.listPinned
@@ -67,6 +69,8 @@ fun normalGrid(
     viewModel.newOrder(notesOrder)
     val currentPinnedList = viewModel.currentListPinned
     val currentNotPinnedList = viewModel.currentListNotPinned
+    val event = viewModel.filteredListHasChange
+    val eventListChange = viewModel.listState.noteList
 
     LazyColumn(
         modifier = Modifier
@@ -101,7 +105,7 @@ fun normalGrid(
                     key = {i, it -> it.id}
                 ){ i, note ->
                     swipe2(note, navToDetailedNote, viewModel, colorFactory)
-                    if (i == pinnedList.lastIndex){
+                    if (i == currentPinnedList.lastIndex){
                         Divider(
                             modifier = Modifier
                                 .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
@@ -136,11 +140,16 @@ fun dashboardGrid(
     navToDetailedNote : (noteId: Int) -> Unit,
 ) {
 
+    println("dashboardGrid created")
+
     val filteredPinnedList = viewModel.listPinnedFiltered
     val filteredNotPinnedList = viewModel.listNotPinnedFiltered
     val userIsSearching = viewModel.isSearching
+    val event = viewModel.filteredListHasChange
+    val eventListChange = viewModel.listState.noteList
 
     viewModel.newOrder(notesOrder)
+    val pinnedList = viewModel.listPinned
     val currentPinnedList = viewModel.currentListPinned
     val currentNotPinnedList = viewModel.currentListNotPinned
 

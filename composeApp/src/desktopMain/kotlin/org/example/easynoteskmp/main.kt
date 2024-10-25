@@ -11,3 +11,7 @@ fun main() = application {
         //App()
     }
 }
+
+fun isIosSystem(): Boolean{
+    return false
+}

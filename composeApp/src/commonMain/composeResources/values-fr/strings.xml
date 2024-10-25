@@ -47,4 +47,9 @@
     <string name="menu_order_text">Commande</string>
     <string name="menu_delete_text">Supprimer</string>
     <string name="menu_priority_text">Priorité</string>
+
+    <string name="snackbar_deleted_title_text">Note supprimée</string>
+    <string name="snackbar_deleted_action_text">Défaire</string>
+
+    <string name="cancel_keyboard_text">Annuler</string>
 </resources>

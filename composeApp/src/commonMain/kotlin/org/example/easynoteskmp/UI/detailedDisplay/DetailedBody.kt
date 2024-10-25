@@ -19,12 +19,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusEvent
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.detailed_note_body_hint
 import easynoteskmp.composeapp.generated.resources.detailed_note_title_hint
@@ -34,6 +39,7 @@ import org.example.easynoteskmp.ViewModels.NoteDetailedViewModel
 import org.example.easynoteskmp.Theme.ColorScheme
 import org.example.easynoteskmp.PreferencesDatastore.PreferencesHandler
 import org.example.easynoteskmp.Theme.getNoteItemTheme
+import org.example.easynoteskmp.isIosSystem
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -63,6 +69,15 @@ fun DetailedNoteItem(
     val appTheme = preferencesHandler.getTheme()
     val noteTheme = getNoteItemTheme(note!!.noteTheme, appTheme)
 
+    val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
+
+    val keyboardMustBeClosed = detailedViewModel.keyboardMustBeClosed
+    if(isIosSystem() && keyboardMustBeClosed) {
+        focusManager.clearFocus()
+        detailedViewModel.keyboardMustBeClosed(false)
+    }
+
     Card(
         elevation = 8.dp,
         modifier = Modifier
@@ -85,7 +100,20 @@ fun DetailedNoteItem(
             horizontalAlignment = Alignment.Start
         ){
             BasicTextField(
-                modifier = Modifier.fillMaxWidth().wrapContentHeight(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .wrapContentHeight()
+                    .onFocusEvent { focus ->
+                        if(focus.isFocused) {
+                            println("SEARCH FOCUSED")
+                            detailedViewModel.titleEditTextIsFocused(true)
+                        }
+                        else {
+                            println("SEARCH UNFOCUSED")
+                            detailedViewModel.titleEditTextIsFocused(false)
+                        }
+                    }
+                    .focusRequester(focusRequester),
                 value = titleText,
                 onValueChange = {
                     titleText = it
@@ -114,7 +142,18 @@ fun DetailedNoteItem(
             BasicTextField(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .wrapContentHeight(),
+                    .wrapContentHeight()
+                    .onFocusEvent { focus ->
+                        if(focus.isFocused) {
+                            println("SEARCH FOCUSED")
+                            detailedViewModel.bodyEditTextIsFocused(true)
+                        }
+                        else {
+                            println("SEARCH UNFOCUSED")
+                            detailedViewModel.bodyEditTextIsFocused(false)
+                        }
+                    }
+                    .focusRequester(focusRequester),
                 value = bodyText,
                 onValueChange = {
                     bodyText = it
