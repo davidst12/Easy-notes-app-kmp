@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -47,9 +48,10 @@ fun DetailedBody(
     note: NoteForDisplay?,
     detailedViewModel:
     NoteDetailedViewModel,
-    colorFactory: ColorScheme
+    colorFactory: ColorScheme,
+    modifier: Modifier
 ){
-    DetailedNoteItem(note, detailedViewModel, colorFactory)
+    DetailedNoteItem(note, detailedViewModel, colorFactory, modifier)
 }
 
 // DetailedNoteItem
@@ -57,7 +59,8 @@ fun DetailedBody(
 fun DetailedNoteItem(
     note: NoteForDisplay?,
     detailedViewModel: NoteDetailedViewModel,
-    colorFactory: ColorScheme
+    colorFactory: ColorScheme,
+    modifier: Modifier
 ){
 
     var titleText by remember { mutableStateOf(TextFieldValue(note?.title ?: "")) }
@@ -80,9 +83,9 @@ fun DetailedNoteItem(
 
     Card(
         elevation = 8.dp,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .fillMaxHeight(0.9f)
+            //.fillMaxHeight(0.9f)
             .padding(
                 start = 16.dp,
                 end = 16.dp,

@@ -10,6 +10,7 @@ import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.today
 import easynoteskmp.composeapp.generated.resources.yesterday
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
@@ -82,22 +83,22 @@ class NoteViewModel(
         println("NoteViewModel init")
 
         viewModelScope.launch {
-            noteRepository.getList().collect {
+            noteRepository.getList()?.collect {
                 val aux = mutableListOf<NoteForDisplay>()
                 println("Getting list with size: " + it.size)
-                if (it.isNotEmpty()){
+                if (it.isNotEmpty()) {
                     it.forEach { note ->
                         aux.add(note.toNoteForDisplay())
                     }
                     listState = ListState(false, aux.asReversed())
-                }else{
+                } else {
                     println("Empty list")
                     listState = ListState(false, emptyList<NoteForDisplay>())
                 }
                 handlePinnedLists()
-                handleInitialListEvent()
             }
         }
+        handleInitialListEvent()
     }
 
     private fun handleInitialListEvent(){
@@ -163,10 +164,12 @@ class NoteViewModel(
     fun deleteHighlightNotes(){
         if(noteIdHighlighted.isNotEmpty()){
             viewModelScope.launch {
-                noteRepository.deleteNotes(noteIdHighlighted.toList())
-                saveToCacheDeletedNote(noteIdHighlighted.toList())
+                val result = noteRepository.deleteNotes(noteIdHighlighted.toList())
+                if (result){
+                    saveToCacheDeletedNote(noteIdHighlighted.toList())
+                    noteJustDeleted = true
+                }
                 highlightEvent
-                noteJustDeleted = true
                 clearHighlightedList()
             }
         }

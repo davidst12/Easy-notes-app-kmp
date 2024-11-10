@@ -61,11 +61,11 @@ class NoteDetailedViewModel(
     }
 
     fun updateCurrentNoteTitle(title: String){
-        currentNoteSelected.note!!.title = title
+        currentNoteSelected.note?.title = title
     }
 
     fun updateCurrentNoteBody(body: String){
-        currentNoteSelected.note!!.body = body
+        currentNoteSelected.note?.body = body
     }
 
     fun getCurrentNode(noteId: Int){
@@ -114,11 +114,13 @@ class NoteDetailedViewModel(
         println("QQQQQQQQ detailed: deleted: "+currentNoteSelected.note!!.title)
         viewModelScope.launch {
             currentNoteSelected.loading = true
-            noteRepository.deleteNote(currentNoteSelected.note!!)
-            saveToCacheDeletedNote(currentNoteSelected.note!!.toNoteForDatabase())
+            val result = noteRepository.deleteNote(currentNoteSelected.note!!)
+            if(result){
+                saveToCacheDeletedNote(currentNoteSelected.note!!.toNoteForDatabase())
+                noteJustDeleted = true
+            }
             currentNoteSelected = CurrentNote(loading = false, note = null)
             isNoteDeleted = true
-            noteJustDeleted = true
         }
     }
 
@@ -160,9 +162,6 @@ class NoteDetailedViewModel(
 
     fun updateHighlightedNotePriority(priorityValue: Int){
         currentNoteSelected.note!!.priority = priorityValue
-        viewModelScope.launch {
-            noteRepository.updateNote(currentNoteSelected.note!!)
-        }
     }
 
     fun saveToCacheDeletedNote(noteDeleted: Note){

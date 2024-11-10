@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Easy notes app</string>
+    <string name="app_name">Easy Notes</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 
@@ -50,6 +50,8 @@
 
     <string name="snackbar_deleted_title_text">Note supprimée</string>
     <string name="snackbar_deleted_action_text">Défaire</string>
+
+    <string name="snackbar_exception_text">Quelque chose s'est mal passé!. S'il vous plaît, réessayez</string>
 
     <string name="cancel_keyboard_text">Annuler</string>
 </resources>
