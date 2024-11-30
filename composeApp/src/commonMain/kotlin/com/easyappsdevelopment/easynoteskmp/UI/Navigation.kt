@@ -76,7 +76,7 @@ fun Navigation(viewModel: NoteViewModel,
                 navToHome = {
                     navController.popBackStack()
                 },
-                noteId!!,
+                noteId ?: 0,
                 detailedViewModel,
             )
         }

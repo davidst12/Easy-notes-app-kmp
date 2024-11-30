@@ -37,6 +37,7 @@ import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteDetailedViewModel
 import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
 import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.Theme.getNoteItemTheme
+import com.easyappsdevelopment.easynoteskmp.Utils.ThemeValue
 import com.easyappsdevelopment.easynoteskmp.isIosSystem
 import org.jetbrains.compose.resources.stringResource
 
@@ -67,7 +68,7 @@ fun DetailedNoteItem(
 
     val preferencesHandler = PreferencesHandler.getInstance()
     val appTheme = preferencesHandler.getTheme()
-    val noteTheme = getNoteItemTheme(note!!.noteTheme, appTheme)
+    val noteTheme = getNoteItemTheme(note?.noteTheme ?: ThemeValue.LIGHT.ordinal, appTheme)
 
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current

@@ -86,10 +86,10 @@ fun searchTopBar(
     val onSearchGetsFocused = {searchBarIsFocused.value = true}
     val onSearchGetsUnfocused = {
         searchBarIsFocused.value = false
-        if(com.easyappsdevelopment.easynoteskmp.isIosSystem()) keyboard!!.hide()
+        if(com.easyappsdevelopment.easynoteskmp.isIosSystem()) keyboard?.hide()
     }
     val resetMustLoseFocus = {mustLoseFocus.value = false}
-    val resetSearchBarKeyboard = { if(com.easyappsdevelopment.easynoteskmp.isIosSystem()) keyboard!!.hide() }
+    val resetSearchBarKeyboard = { if(com.easyappsdevelopment.easynoteskmp.isIosSystem()) keyboard?.hide() }
 
     Row (
         modifier = Modifier

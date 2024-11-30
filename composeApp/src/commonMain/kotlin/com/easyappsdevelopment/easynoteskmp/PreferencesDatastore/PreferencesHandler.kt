@@ -32,7 +32,7 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
     }
 
     // Attributes
-    private val pref: DataStore<Preferences> = preferences!!
+    private val pref: DataStore<Preferences>? = preferences
 
     var initialDataBaseEvent by mutableStateOf(false)
         private set
@@ -51,14 +51,14 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
 
     init {
         scope.launch {
-            pref.data.map { dataStore ->
+            pref?.data?.map { dataStore ->
                 PreferencesData(
                     theme = ThemeValue.entries[dataStore[intPreferencesKey("ThemeApp")] ?: 2],
                     fontSize = TextSizeValue.entries[dataStore[intPreferencesKey("FontSize")] ?: 1],
                     normalNotesGrid = dataStore[booleanPreferencesKey("ColumGrid")] ?: true,
                     notesOrganization = OrderValues.entries[dataStore[intPreferencesKey("NoteOrder2")] ?: 0]
                 )
-            }.collect{
+            }?.collect{
                 preferencesData = it
                 onPreferencesValuesChange()
                 println("bbb collect -> ${preferencesData.theme}")
@@ -82,7 +82,7 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
     // Setters
     fun saveTheme(theme: ThemeValue){
         scope.launch {
-            pref.edit { dataStore ->
+            pref?.edit { dataStore ->
                 dataStore[intPreferencesKey("ThemeApp")] = theme.ordinal
             }
             preferencesData.theme = theme
@@ -92,7 +92,7 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
 
     fun saveFontSize(fontSize: TextSizeValue){
         scope.launch {
-            pref.edit { dataStore ->
+            pref?.edit { dataStore ->
                 dataStore[intPreferencesKey("FontSize")] = fontSize.ordinal
             }
             preferencesData.fontSize = fontSize
@@ -102,9 +102,9 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
 
     fun saveNotesColumGrid(){
         scope.launch {
-            preferencesData.normalNotesGrid = (preferencesData.normalNotesGrid)!!.not()
-            pref.edit { dataStore ->
-                dataStore[booleanPreferencesKey("ColumGrid")] = preferencesData.normalNotesGrid!!
+            preferencesData.normalNotesGrid = (preferencesData.normalNotesGrid)?.not()
+            pref?.edit { dataStore ->
+                dataStore[booleanPreferencesKey("ColumGrid")] = preferencesData.normalNotesGrid ?: false
             }
         }
     }
@@ -112,7 +112,7 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
     fun saveNotesOrder(newNoteOrder: OrderValues){
         println("Save new order = "+newNoteOrder.name)
         scope.launch {
-            pref.edit { dataStore ->
+            pref?.edit { dataStore ->
                 dataStore[intPreferencesKey("NoteOrder2")] = newNoteOrder.ordinal
             }
             preferencesData.notesOrganization = newNoteOrder
@@ -121,18 +121,18 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
 
     // Getters
     fun getTheme(): ThemeValue {
-        return preferencesData.theme ?: ThemeValue.SYSTEM
+        return preferencesData.theme ?: ThemeValue.LIGHT
     }
 
     fun getFontSize(): TextSizeValue {
-        return preferencesData.fontSize!!
+        return preferencesData.fontSize ?: TextSizeValue.MEDIUM
     }
 
     fun getFontSizeMultiplier(): Double{
         return when(preferencesData.fontSize){
             TextSizeValue.SMALL -> 0.75
-            TextSizeValue.MEDIUM -> 1.0
-            else -> 1.35
+            TextSizeValue.LARGE -> 1.35
+            else -> 1.0
         }
     }
 

@@ -63,6 +63,7 @@ import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHand
 import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
 import com.easyappsdevelopment.easynoteskmp.Theme.getNoteItemTheme
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
+import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 
@@ -298,11 +299,19 @@ fun NoteItem(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.End
             ){
-                Text(
-                    text = viewModel.refactorDateString(note.toNoteForDisplay().creationDate),
-                    fontSize = 12.sp,
-                    color = noteTheme.titleColor,
-                )
+                if(note.toNoteForDisplay().creationDate != LocalDate(1999, 12, 31)) {
+                    Text(
+                        text = viewModel.refactorDateString(note.toNoteForDisplay().creationDate),
+                        fontSize = 12.sp,
+                        color = noteTheme.titleColor,
+                    )
+                }else {
+                    Text(
+                        text = "",
+                        fontSize = 12.sp,
+                        color = noteTheme.titleColor,
+                    )
+                }
             }
         }
         Box(

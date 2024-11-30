@@ -21,7 +21,9 @@ import com.easyappsdevelopment.easynoteskmp.Database.NotesRepository
 import com.easyappsdevelopment.easynoteskmp.Objects.Note
 import com.easyappsdevelopment.easynoteskmp.Objects.toNoteForDatabase
 import com.easyappsdevelopment.easynoteskmp.Objects.toNoteForDisplay
+import kotlinx.datetime.format.DateTimeFormatBuilder
 import org.jetbrains.compose.resources.stringResource
+import kotlin.random.Random
 
 class NoteDetailedViewModel(
     val noteRepository: NotesRepository
@@ -72,18 +74,33 @@ class NoteDetailedViewModel(
         currentNoteSelected = CurrentNote(loading = false, note = null)
 
         if(noteId == -1) {
-             currentNoteSelected = CurrentNote(loading = false, note = NoteForDisplay(
-                 Clock.System.now().toEpochMilliseconds().toInt(),
-                "",
-                "",
-                 Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date,
-                 Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date,
-                 false,
-                 false,
-                0,
-                 0
-            )
-             )
+            try {
+                currentNoteSelected = CurrentNote(loading = false, note = NoteForDisplay(
+                    Clock.System.now().toEpochMilliseconds().toInt(),
+                    "",
+                    "",
+                    Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date,
+                    Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date,
+                    false,
+                    false,
+                    0,
+                    0
+                    )
+                )
+            } catch (e: Exception) {
+                currentNoteSelected = CurrentNote(loading = false, note = NoteForDisplay(
+                    Random.nextInt(100000000),
+                    "",
+                    "",
+                    LocalDate(1999, 12, 31),
+                    LocalDate(1999, 12, 31),
+                    false,
+                    false,
+                    0,
+                    0
+                )
+                )
+            }
         }else{
             viewModelScope.launch {
                 currentNoteSelected = CurrentNote(loading = true)
@@ -99,7 +116,11 @@ class NoteDetailedViewModel(
                 if(currentNoteSelected.note!!.title.isNotEmpty()
                     ||  currentNoteSelected.note!!.body.isNotEmpty())
                 {
-                    currentNoteSelected.note?.modificationDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+                    try {
+                        currentNoteSelected.note?.modificationDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+                    } catch (e: Exception) {
+                        currentNoteSelected.note?.modificationDate = LocalDate(1999, 12, 31)
+                    }
                     noteRepository.addNote(currentNoteSelected.note!!)
                     currentNoteSelected = CurrentNote(loading = true, note = null)
                 }
@@ -110,7 +131,7 @@ class NoteDetailedViewModel(
     }
 
     fun deleteNote(){
-        println("QQQQQQQQ detailed: deleted: "+currentNoteSelected.note!!.title)
+        //println("QQQQQQQQ detailed: deleted: "+currentNoteSelected.note!!.title)
         viewModelScope.launch {
             currentNoteSelected.loading = true
             val result = noteRepository.deleteNote(currentNoteSelected.note!!)
@@ -131,7 +152,15 @@ class NoteDetailedViewModel(
 
     @Composable
     fun refactorDateString(date: LocalDate): String{
-        val currentDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+        if(date == LocalDate(1999, 12, 31)){
+            return "-/--/----"
+        }
+        var currentDate = LocalDate(1999, 12, 31)
+        try {
+            currentDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+        } catch (e: Exception) {
+            return "-/--/----"
+        }
         return if(date == currentDate) stringResource(Res.string.today)
         else if(date.dayOfYear+1 == currentDate.dayOfYear
             && date.month == currentDate.month
@@ -148,19 +177,19 @@ class NoteDetailedViewModel(
     }
 
     fun isPinned(): Boolean {
-        return currentNoteSelected.note!!.isPinned
+        return currentNoteSelected.note?.isPinned ?: false
     }
 
     fun pinNote(){
-        currentNoteSelected.note!!.isPinned = true
+        currentNoteSelected.note?.isPinned = true
     }
 
     fun unpinNote(){
-        currentNoteSelected.note!!.isPinned = false
+        currentNoteSelected.note?.isPinned = false
     }
 
     fun updateHighlightedNotePriority(priorityValue: Int){
-        currentNoteSelected.note!!.priority = priorityValue
+        currentNoteSelected.note?.priority = priorityValue
     }
 
     fun saveToCacheDeletedNote(noteDeleted: Note){

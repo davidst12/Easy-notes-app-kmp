@@ -91,10 +91,14 @@ fun detailedTopBar(
         Box(modifier = Modifier
             .wrapContentSize()
         ){
-            Text(
-                text = stringResource(Res.string.detailed_edited_text) + detailedViewModel.refactorDateString(editedDate),
-                color = colorFactory.noteDate
-            )
+            if(editedDate != LocalDate(1999, 12, 31)) {
+                Text(
+                    text = stringResource(Res.string.detailed_edited_text) + detailedViewModel.refactorDateString(
+                        editedDate
+                    ),
+                    color = colorFactory.noteDate
+                )
+            }
         }
         if(com.easyappsdevelopment.easynoteskmp.isIosSystem() && (titleEditTextIsFocused || bodyEditTextIsFocused)){
             Text(
@@ -197,7 +201,7 @@ fun detailedMenu(
         priorityDialog(
             {priorityMenuVisible = false },
             {prioritySelected: Int -> detailedViewModel.updateHighlightedNotePriority(prioritySelected) },
-            detailedViewModel.currentNoteSelected.note!!.priority
+            detailedViewModel.currentNoteSelected.note?.priority ?: 0
         )
     }
 }

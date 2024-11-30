@@ -3,7 +3,9 @@ package com.easyappsdevelopment.easynoteskmp.UI.detailedDisplay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Scaffold
 import androidx.compose.material.SnackbarDuration
 import androidx.compose.material.SnackbarHost
@@ -17,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.snackbar_exception_text
 import kotlinx.coroutines.delay
@@ -99,6 +102,7 @@ fun DetailedScreen(
             ) {
                 if(note != null) {
                     DetailedHeader(navToHome, note.modificationDate, detailedViewModel, colorFactory)
+                    Spacer(modifier = Modifier.padding(4.dp))
                     DetailedBody(note, detailedViewModel, colorFactory, Modifier.weight(1f))
                     DetailedBottom(note.creationDate, detailedViewModel, colorFactory)
                 }

@@ -241,7 +241,15 @@ class NoteViewModel(
 
     @Composable
     fun refactorDateString(date: LocalDate): String{
-        val currentDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+        if(date == LocalDate(1999, 12, 31)){
+            return "-/--/----"
+        }
+        var currentDate = LocalDate(1999, 12, 31)
+        try {
+            currentDate = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
+        } catch (e: Exception) {
+            return "-/--/----"
+        }
         return if(date == currentDate) stringResource(Res.string.today)
         else if(date.dayOfYear+1 == currentDate.dayOfYear
             && date.month == currentDate.month
@@ -355,7 +363,7 @@ class NoteViewModel(
     fun undoDeleteAction(){
         viewModelScope.launch {
             if(cachedNotes != null){
-                println("DeletedAction - undoDeleteAction: "+cachedNotes!!.first().title)
+                //println("DeletedAction - undoDeleteAction: "+cachedNotes!!.first().title)
                 noteRepository.addNotes(cachedNotes!!)
             }
         }

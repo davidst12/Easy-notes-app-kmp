@@ -40,10 +40,12 @@ fun DetailedBottom(
         Box(modifier = Modifier
             .wrapContentSize()
         ){
-            Text(
-                text = stringResource(Res.string.detailed_created_text) + viewModel.refactorDateString(createdDate),
-                color = colorFactory.noteDate
-            )
+            if(createdDate != LocalDate(1999, 12, 31)){
+                Text(
+                    text = stringResource(Res.string.detailed_created_text) + viewModel.refactorDateString(createdDate),
+                    color = colorFactory.noteDate
+                )
+            }
         }
     }
 }
