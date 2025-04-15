@@ -11,6 +11,10 @@ import com.easyappsdevelopment.easynoteskmp.Database.NotesRepository
 import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteDetailedViewModel
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,20 +28,15 @@ class MainActivity : ComponentActivity() {
 
         val perfs = createDataStore(applicationContext)
         val prefHandler = PreferencesHandler.getInstance(perfs)
-        var a = false
 
-        /*runBlocking {
-            launch(Dispatchers.IO) {
-                delay(5000)
-                a = true
+        try {
+            installSplashScreen().apply {
+                setKeepOnScreenCondition {
+                    !(prefHandler.initialDataBaseEvent && homeViewModel.initialListEvent)
+                }
             }
-        }*/
-
-        installSplashScreen().apply {
-            setKeepOnScreenCondition {
-                !(prefHandler.initialDataBaseEvent && homeViewModel.initialListEvent)
-                //!a
-            }
+        } catch (e: Exception) {
+            println("error: $e")
         }
 
         setContent {
