@@ -1,4 +1,4 @@
-package com.easyappsdevelopment.easynoteskmp.Theme
+package com.easyappsdevelopment.easynoteskmp.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 

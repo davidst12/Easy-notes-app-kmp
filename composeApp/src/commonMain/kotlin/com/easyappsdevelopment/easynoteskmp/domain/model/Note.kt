@@ -10,6 +10,7 @@ data class Note(
     var modificationDate: LocalDate,
     var isPinned: Boolean,
     var isPrivate: Boolean,
+    var isHighlighted: Boolean,
     var priority: Int,
     var noteTheme: Int
 )

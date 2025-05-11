@@ -13,6 +13,7 @@ fun NoteEntity.toNote(): Note {
         modificationDate = LocalDate.parse(modificationDate),
         isPinned = isPinned,
         isPrivate = isPrivate,
+        isHighlighted = false,
         priority = priority,
         noteTheme = noteTheme
     )

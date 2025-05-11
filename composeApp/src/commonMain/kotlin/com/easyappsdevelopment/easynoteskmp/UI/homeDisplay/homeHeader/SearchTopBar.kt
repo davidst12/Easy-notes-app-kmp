@@ -68,7 +68,8 @@ import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun searchTopBar(
-    viewModel: NoteViewModel, ){
+    viewModel: NoteViewModel
+){
 
     var homeMenuVisible by remember { mutableStateOf(false) }
     var openThemeDialog by remember { mutableStateOf(false) }
