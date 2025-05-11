@@ -18,7 +18,7 @@ import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 import com.easyappsdevelopment.easynoteskmp.Objects.Note
 import com.easyappsdevelopment.easynoteskmp.Objects.NoteForDisplay
-import com.easyappsdevelopment.easynoteskmp.Database.NotesRepository
+import com.easyappsdevelopment.easynoteskmp.data.repository.NotesRepository
 import com.easyappsdevelopment.easynoteskmp.Objects.toNoteForDatabase
 import com.easyappsdevelopment.easynoteskmp.Objects.toNoteForDisplay
 import com.easyappsdevelopment.easynoteskmp.Utils.OrderValues

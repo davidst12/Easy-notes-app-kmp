@@ -1,4 +1,4 @@
-package com.easyappsdevelopment.easynoteskmp.PreferencesDatastore
+package com.easyappsdevelopment.easynoteskmp.data.local.preferences
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

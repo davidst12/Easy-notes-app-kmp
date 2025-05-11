@@ -30,7 +30,7 @@ import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
 import easynoteskmp.composeapp.generated.resources.dialog_theme_system_option
 import easynoteskmp.composeapp.generated.resources.dialog_theme_title
 import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.Theme.getColorScheme
 import com.easyappsdevelopment.easynoteskmp.Utils.ThemeValue
 import org.jetbrains.compose.resources.stringResource

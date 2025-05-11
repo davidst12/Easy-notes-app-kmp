@@ -1,4 +1,4 @@
-package com.easyappsdevelopment.easynoteskmp.Database
+package com.easyappsdevelopment.easynoteskmp.data.local.database
 
 import androidx.room.Dao
 import androidx.room.Delete

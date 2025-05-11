@@ -27,7 +27,7 @@ import kotlinx.coroutines.launch
 import com.easyappsdevelopment.easynoteskmp.ExceptionHandler.ExceptionHandler
 import com.easyappsdevelopment.easynoteskmp.Objects.NoteForDisplay
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteDetailedViewModel
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

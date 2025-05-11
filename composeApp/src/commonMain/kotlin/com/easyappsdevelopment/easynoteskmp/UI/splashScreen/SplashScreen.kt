@@ -18,7 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.init_icon_playstore
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
 import org.jetbrains.compose.resources.imageResource
 

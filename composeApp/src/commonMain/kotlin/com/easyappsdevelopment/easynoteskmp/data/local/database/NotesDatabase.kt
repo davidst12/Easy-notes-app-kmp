@@ -1,4 +1,4 @@
-package com.easyappsdevelopment.easynoteskmp.Database
+package com.easyappsdevelopment.easynoteskmp.data.local.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase

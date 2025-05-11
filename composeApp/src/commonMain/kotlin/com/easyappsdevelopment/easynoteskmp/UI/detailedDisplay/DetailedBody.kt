@@ -35,10 +35,9 @@ import easynoteskmp.composeapp.generated.resources.detailed_note_title_hint
 import com.easyappsdevelopment.easynoteskmp.Objects.NoteForDisplay
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteDetailedViewModel
 import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.Theme.getNoteItemTheme
 import com.easyappsdevelopment.easynoteskmp.Utils.ThemeValue
-import com.easyappsdevelopment.easynoteskmp.isIosSystem
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

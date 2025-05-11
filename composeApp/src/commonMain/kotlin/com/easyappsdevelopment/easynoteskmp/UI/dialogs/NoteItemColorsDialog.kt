@@ -36,7 +36,7 @@ import easynoteskmp.composeapp.generated.resources.dialog_accept
 import easynoteskmp.composeapp.generated.resources.dialog_cancel
 import easynoteskmp.composeapp.generated.resources.dialog_note_color_title
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.Theme.getColorScheme
 import com.easyappsdevelopment.easynoteskmp.Theme.noteTheme1Dark
 import com.easyappsdevelopment.easynoteskmp.Theme.noteTheme1Light

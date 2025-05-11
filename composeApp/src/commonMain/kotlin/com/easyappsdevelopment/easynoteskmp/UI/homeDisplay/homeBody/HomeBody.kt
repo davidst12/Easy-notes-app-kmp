@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
 import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.Utils.OrderValues
 
 @Composable

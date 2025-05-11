@@ -59,7 +59,7 @@ import kotlinx.coroutines.launch
 import com.easyappsdevelopment.easynoteskmp.Objects.NoteForDisplay
 import com.easyappsdevelopment.easynoteskmp.Objects.toNoteForDatabase
 import com.easyappsdevelopment.easynoteskmp.Objects.toNoteForDisplay
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
 import com.easyappsdevelopment.easynoteskmp.Theme.getNoteItemTheme
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel

@@ -7,7 +7,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteDetailedViewModel
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
 import com.easyappsdevelopment.easynoteskmp.UI.Navigation
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 
 @Composable
 @Preview

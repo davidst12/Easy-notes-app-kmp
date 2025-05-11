@@ -38,7 +38,7 @@ import easynoteskmp.composeapp.generated.resources.dialog_priority_low_option
 import easynoteskmp.composeapp.generated.resources.dialog_priority_m_high_option
 import easynoteskmp.composeapp.generated.resources.dialog_priority_m_low_option
 import easynoteskmp.composeapp.generated.resources.dialog_priority_title
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.Theme.getColorScheme
 import org.jetbrains.compose.resources.stringResource
 

@@ -28,11 +28,10 @@ import kotlinx.coroutines.launch
 import com.easyappsdevelopment.easynoteskmp.ExceptionHandler.ExceptionHandler
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteDetailedViewModel
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.UI.homeDisplay.homeBody.HomeBody
 import com.easyappsdevelopment.easynoteskmp.UI.homeDisplay.homeHeader.HomeHeader
 import com.easyappsdevelopment.easynoteskmp.UI.splashScreen.SplashScreenForIos
-import com.easyappsdevelopment.easynoteskmp.isIosSystem
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

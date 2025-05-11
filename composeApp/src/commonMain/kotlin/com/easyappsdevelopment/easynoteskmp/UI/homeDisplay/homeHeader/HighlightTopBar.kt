@@ -31,7 +31,7 @@ import easynoteskmp.composeapp.generated.resources.keep_icon
 import easynoteskmp.composeapp.generated.resources.keep_off_icon
 import easynoteskmp.composeapp.generated.resources.palette_icon
 import easynoteskmp.composeapp.generated.resources.priority_high
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.UI.dialogs.noteItemColorsDialog
 import com.easyappsdevelopment.easynoteskmp.UI.dialogs.priorityDialog
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel

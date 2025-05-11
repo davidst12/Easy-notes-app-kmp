@@ -29,7 +29,7 @@ import easynoteskmp.composeapp.generated.resources.dialog_font_large_option
 import easynoteskmp.composeapp.generated.resources.dialog_font_medium_option
 import easynoteskmp.composeapp.generated.resources.dialog_font_size_title
 import easynoteskmp.composeapp.generated.resources.dialog_font_small_option
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.Theme.getColorScheme
 import org.jetbrains.compose.resources.stringResource
 

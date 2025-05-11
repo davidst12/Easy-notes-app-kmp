@@ -1,4 +1,4 @@
-package com.easyappsdevelopment.easynoteskmp.PreferencesDatastore
+package com.easyappsdevelopment.easynoteskmp.data.local.preferences
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory

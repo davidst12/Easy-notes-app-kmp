@@ -56,14 +56,13 @@ import easynoteskmp.composeapp.generated.resources.menu_font_text
 import easynoteskmp.composeapp.generated.resources.menu_order_text
 import easynoteskmp.composeapp.generated.resources.menu_theme_text
 import easynoteskmp.composeapp.generated.resources.view_agenda
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
 import com.easyappsdevelopment.easynoteskmp.UI.dialogs.fontSizeDialog
 import com.easyappsdevelopment.easynoteskmp.UI.dialogs.orderDialog
 import com.easyappsdevelopment.easynoteskmp.UI.dialogs.themeDialog
 import com.easyappsdevelopment.easynoteskmp.Utils.OrderValues
 import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
-import com.easyappsdevelopment.easynoteskmp.isIosSystem
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 

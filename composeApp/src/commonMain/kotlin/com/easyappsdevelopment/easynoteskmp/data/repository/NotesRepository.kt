@@ -1,10 +1,11 @@
-package com.easyappsdevelopment.easynoteskmp.Database
+package com.easyappsdevelopment.easynoteskmp.data.repository
 
 import kotlinx.coroutines.flow.Flow
 import com.easyappsdevelopment.easynoteskmp.ExceptionHandler.ExceptionHandler
 import com.easyappsdevelopment.easynoteskmp.Objects.Note
 import com.easyappsdevelopment.easynoteskmp.Objects.NoteForDisplay
 import com.easyappsdevelopment.easynoteskmp.Objects.toNoteForDatabase
+import com.easyappsdevelopment.easynoteskmp.data.local.database.NoteDao
 
 class NotesRepository(val notesDao: NoteDao) {
 

@@ -5,7 +5,7 @@ import androidx.room.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import io.github.xxfast.kstore.file.utils.DocumentDirectory
 import io.github.xxfast.kstore.utils.ExperimentalKStoreApi
-import com.easyappsdevelopment.easynoteskmp.Database.NotesDatabase
+import com.easyappsdevelopment.easynoteskmp.data.local.database.NotesDatabase
 import com.easyappsdevelopment.easynoteskmp.Database.instantiateImpl
 import platform.Foundation.NSFileManager
 

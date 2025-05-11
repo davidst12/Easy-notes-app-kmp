@@ -1,4 +1,4 @@
-package com.easyappsdevelopment.easynoteskmp.PreferencesDatastore
+package com.easyappsdevelopment.easynoteskmp.data.local.preferences
 
 import com.easyappsdevelopment.easynoteskmp.UI.dialogs.TextSizeValue
 import com.easyappsdevelopment.easynoteskmp.Utils.OrderValues
