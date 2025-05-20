@@ -143,7 +143,7 @@ fun NoteItemCard(
             ){
                 if(note.creationDate != LocalDate(1999, 12, 31)) {
                     Text(
-                        text = "note.creationDate", //viewModel.refactorDateString(note.toNoteForDisplay().creationDate),
+                        text = note.creationDate.toString(),
                         fontSize = 12.sp,
                         color = noteColorScheme.titleColor,
                     )

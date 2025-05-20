@@ -14,11 +14,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
-import com.easyappsdevelopment.easynoteskmp.Theme.getColorScheme
-import com.easyappsdevelopment.easynoteskmp.UI.dialogs.TextSizeValue
-import com.easyappsdevelopment.easynoteskmp.Utils.OrderValues
-import com.easyappsdevelopment.easynoteskmp.Utils.ThemeValue
 import kotlin.concurrent.Volatile
 
 class PreferencesHandler(preferences: DataStore<Preferences>?) {
@@ -30,7 +25,7 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
         fun getInstance(preferences: DataStore<Preferences>? = null) =
             instance ?: PreferencesHandler(preferences).also { instance = it }
     }
-
+/*
     // Attributes
     private val pref: DataStore<Preferences>? = preferences
 
@@ -148,5 +143,5 @@ class PreferencesHandler(preferences: DataStore<Preferences>?) {
     fun getColorFactory(): ColorScheme{
         return getColorScheme(getTheme())
 
-    }
+    }*/
 }

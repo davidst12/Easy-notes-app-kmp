@@ -1,12 +1,9 @@
 package com.easyappsdevelopment.easynoteskmp.data.local.preferences
 
-import com.easyappsdevelopment.easynoteskmp.UI.dialogs.TextSizeValue
-import com.easyappsdevelopment.easynoteskmp.Utils.OrderValues
-import com.easyappsdevelopment.easynoteskmp.Utils.ThemeValue
+import com.easyappsdevelopment.easynoteskmp.domain.model.ThemeMode
 
 data class PreferencesData(
-    var theme: ThemeValue?,
-    var fontSize: TextSizeValue?,
+    var theme: ThemeMode?,
     var normalNotesGrid: Boolean?,
-    var notesOrganization: OrderValues?
+    //var notesOrganization: Notes?
 )

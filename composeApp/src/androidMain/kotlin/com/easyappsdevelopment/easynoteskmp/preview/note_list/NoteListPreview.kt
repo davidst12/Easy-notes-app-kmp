@@ -3,7 +3,6 @@ package com.easyappsdevelopment.easynoteskmp.preview.note_list
 import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.easyappsdevelopment.easynoteskmp.Theme.lightColorScheme
 import com.easyappsdevelopment.easynoteskmp.domain.model.FontSize
 import com.easyappsdevelopment.easynoteskmp.domain.model.FontSize.*
 import com.easyappsdevelopment.easynoteskmp.domain.model.LayoutStyle
@@ -42,7 +41,6 @@ fun NoteItemCardPreview() {
             onNoteClick = {},
             onNoteLongClick = {},
             preferences = examplePreferences,
-            colorFactory = lightColorScheme
         )
     }
 }

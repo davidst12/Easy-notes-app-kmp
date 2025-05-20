@@ -1,0 +1,82 @@
+package com.easyappsdevelopment.easynoteskmp.presentation.note_detail.components
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.material.Icon
+import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.cancel_keyboard_text
+import easynoteskmp.composeapp.generated.resources.detailed_edited_text
+import kotlinx.datetime.LocalDate
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+fun NoteDetailHeader(
+    modifier: Modifier = Modifier,
+    onBackClick: () -> Unit,
+    onMenuClick: () -> Unit,
+    editedDate: LocalDate,
+    colorScheme: AppColorScheme
+) {
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .wrapContentHeight()
+            .padding(
+                start = 12.dp,
+                end = 12.dp,
+                top = 32.dp,
+                bottom = 0.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ){
+        Icon(
+            imageVector = Icons.Filled.ArrowBack,
+            "",
+            modifier = Modifier
+                .wrapContentSize()
+                .size(32.dp)
+                .clickable {
+                    onBackClick()
+                },
+            tint = colorScheme.icons
+        )
+        Box(modifier = Modifier
+            .wrapContentSize()
+        ){
+            if(editedDate != LocalDate(1999, 12, 31)) {
+                Text(
+                    text = editedDate.toString(),
+                    color = colorScheme.noteDate
+                )
+            }
+        }
+        Icon(
+            imageVector = Icons.Filled.MoreVert,
+            "",
+            modifier = Modifier
+                .wrapContentSize()
+                .size(32.dp)
+                .clickable {
+                    onMenuClick()
+                },
+            tint = colorScheme.icons
+        )
+    }
+}

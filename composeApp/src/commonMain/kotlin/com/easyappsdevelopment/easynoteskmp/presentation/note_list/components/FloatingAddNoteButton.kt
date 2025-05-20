@@ -11,12 +11,12 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
+import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
 
 @Composable
 fun FloatingAddNoteButton(
     onClick: () -> Unit,
-    colorFactory: ColorScheme
+    colorScheme: AppColorScheme
 ) {
     FloatingActionButton(
         onClick = {
@@ -28,11 +28,11 @@ fun FloatingAddNoteButton(
         shape = RoundedCornerShape(
             12.dp
         ),
-        backgroundColor = colorFactory.fabButton,
+        backgroundColor = colorScheme.fabButton,
         elevation = FloatingActionButtonDefaults.elevation(
             defaultElevation = 8.dp
         )
     ) {
-        Icon(Icons.Filled.Add, "", tint = colorFactory.fabText)
+        Icon(Icons.Filled.Add, "", tint = colorScheme.fabText)
     }
 }

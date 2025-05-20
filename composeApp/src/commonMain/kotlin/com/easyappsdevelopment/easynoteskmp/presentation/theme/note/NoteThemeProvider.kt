@@ -26,7 +26,6 @@ import com.easyappsdevelopment.easynoteskmp.presentation.theme.titleNoteItemThem
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.titleNoteItemTheme2Light
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.titleNoteItemTheme3Dark
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.titleNoteItemTheme3Light
-import com.easyappsdevelopment.easynoteskmp.Utils.ThemeValue
 import com.easyappsdevelopment.easynoteskmp.domain.model.ThemeMode
 
 object NoteThemeProvider {
@@ -110,6 +109,24 @@ object NoteThemeProvider {
                 if (binaryAppTheme == ThemeMode.LIGHT) noteTheme3Light
                 else noteTheme3Dark
             }
+        }
+    }
+
+    @Composable
+    fun getNoteColorOptionsList(appTheme: ThemeMode): List<NoteColorScheme> {
+        val binaryAppTheme = getBinaryTheme(appTheme)
+        return if(binaryAppTheme == ThemeMode.LIGHT) {
+            listOf(
+                noteThemeDefaultLight,
+                noteTheme1Light,
+                noteTheme2Light,
+                noteTheme3Light)
+        }else {
+            listOf(
+                noteThemeDefaultDark,
+                noteTheme1Dark,
+                noteTheme2Dark,
+                noteTheme3Dark)
         }
     }
 }

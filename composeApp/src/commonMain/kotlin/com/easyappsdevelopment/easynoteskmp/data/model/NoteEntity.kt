@@ -5,7 +5,7 @@ import androidx.room.PrimaryKey
 
 @Entity
 data class NoteEntity(
-    @PrimaryKey var id: Int,
+    @PrimaryKey(autoGenerate = true) var id: Long,
     var title: String,
     var body: String,
     var creationDate: String,

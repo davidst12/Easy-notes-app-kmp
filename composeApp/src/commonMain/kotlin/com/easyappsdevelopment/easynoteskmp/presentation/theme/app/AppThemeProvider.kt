@@ -26,7 +26,6 @@ import com.easyappsdevelopment.easynoteskmp.presentation.theme.surfaceContainerH
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.surfaceDark
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.surfaceLight
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.tertiaryContainerDark
-import com.easyappsdevelopment.easynoteskmp.Utils.ThemeValue
 import com.easyappsdevelopment.easynoteskmp.domain.model.ThemeMode
 
 object AppThemeProvider {

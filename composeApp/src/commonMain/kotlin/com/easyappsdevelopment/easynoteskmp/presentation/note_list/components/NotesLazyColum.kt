@@ -13,20 +13,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.easyappsdevelopment.easynoteskmp.Theme.ColorScheme
-import com.easyappsdevelopment.easynoteskmp.UI.homeDisplay.homeBody.NoteItem
-import com.easyappsdevelopment.easynoteskmp.UI.homeDisplay.homeBody.swipe2
 import com.easyappsdevelopment.easynoteskmp.domain.model.Note
 import com.easyappsdevelopment.easynoteskmp.domain.model.UserPreferences
+import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppThemeProvider
 
 @Composable
 fun NotesLazyColumn(
-    pinnedNotesList: List<Note>,
     notesList: List<Note>,
     onNoteClick: (note: Note) -> Unit,
     onNoteLongClick: (note: Note) -> Unit,
     preferences: UserPreferences,
-    colorFactory: ColorScheme,
 ) {
 
     LazyColumn(
@@ -42,19 +39,23 @@ fun NotesLazyColumn(
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.Start
     ){
-        if(pinnedNotesList.isNotEmpty()){
+        if(notesList.isNotEmpty()){
             itemsIndexed(
-                pinnedNotesList,
+                notesList,
                 key = {i, it -> it.id}
             ){ i, note ->
-                // swipe2(note, navToDetailedNote, viewModel, colorFactory)
                 NoteItemCard(
                     note = note,
                     onNoteClick = {onNoteClick(note)},
                     onNoteLongClick = {onNoteLongClick(note)},
                     preferences = preferences,
-                    colorFactory = colorFactory
                 )
+                if(notesList.lastIndex != i && note.isPinned && !notesList[i + 1].isPinned) {
+                    Divider(
+                        modifier = Modifier
+                            .padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 10.dp),
+                        color = AppThemeProvider.getAppColorScheme(preferences.theme).noteBackground)
+                }
             }
         }
     }

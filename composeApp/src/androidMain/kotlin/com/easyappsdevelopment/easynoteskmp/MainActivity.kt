@@ -5,41 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.easyappsdevelopment.easynoteskmp.data.repository.NotesRepository
-import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
-import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteDetailedViewModel
-import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val db = getDataBaseBuilder(this).build()
-        val dao = db.notesDao()
-        val repository = NotesRepository(dao)
-        val homeViewModel = NoteViewModel(repository)
-        val detailedViewModel = NoteDetailedViewModel(repository)
-
-        val perfs = createDataStore(applicationContext)
-        val prefHandler = PreferencesHandler.getInstance(perfs)
-
-        try {
-            installSplashScreen().apply {
-                setKeepOnScreenCondition {
-                    !(prefHandler.initialDataBaseEvent && homeViewModel.initialListEvent)
-                }
-            }
-        } catch (e: Exception) {
-            println("error: $e")
-        }
-
         setContent {
-            println("bbb starts: ${prefHandler.initialDataBaseEvent} and ${homeViewModel.initialListEvent}")
-            App(
-                homeViewModel,
-                detailedViewModel
-            )
+            App()
         }
     }
 }
@@ -50,6 +22,6 @@ fun AppAndroidPreview() {
     //App()
 }
 
-actual fun isIosSystem(): Boolean{
+/*actual fun isIosSystem(): Boolean{
     return false
-}
+}*/

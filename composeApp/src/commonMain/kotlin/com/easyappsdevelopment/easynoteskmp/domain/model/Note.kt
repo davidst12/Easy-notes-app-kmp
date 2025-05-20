@@ -3,7 +3,7 @@ package com.easyappsdevelopment.easynoteskmp.domain.model
 import kotlinx.datetime.LocalDate
 
 data class Note(
-    var id: Int,
+    var id: Long,
     var title: String,
     var body: String,
     var creationDate: LocalDate,
