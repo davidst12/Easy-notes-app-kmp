@@ -30,8 +30,7 @@ import easynoteskmp.composeapp.generated.resources.dialog_order_newest_last_opti
 import easynoteskmp.composeapp.generated.resources.dialog_order_priority_first_option
 import easynoteskmp.composeapp.generated.resources.dialog_order_priority_last_option
 import easynoteskmp.composeapp.generated.resources.dialog_order_title
-import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
-import com.easyappsdevelopment.easynoteskmp.presentation.note_list.SortOrder
+import com.easyappsdevelopment.easynoteskmp.domain.model.SortOrder
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
 import org.jetbrains.compose.resources.stringResource
 

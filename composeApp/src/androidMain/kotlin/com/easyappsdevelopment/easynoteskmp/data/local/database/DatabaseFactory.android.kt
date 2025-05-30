@@ -1,15 +1,13 @@
-package com.easyappsdevelopment.easynoteskmp.data.local
+package com.easyappsdevelopment.easynoteskmp.data.local.database
 
 import android.content.Context
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.easyappsdevelopment.easynoteskmp.data.local.database.DATABASE_NAME
-import com.easyappsdevelopment.easynoteskmp.data.local.database.NotesDatabase
 
-class DatabaseFactory(
+actual class DatabaseFactory(
     private val context : Context
 ) {
-    /*actual fun create(): RoomDatabase.Builder<NotesDatabase> {
+    actual fun create(): RoomDatabase.Builder<NotesDatabase> {
 
         val appContext = context.applicationContext
         val dbFile = appContext.getDatabasePath(DATABASE_NAME)
@@ -19,5 +17,5 @@ class DatabaseFactory(
             name = dbFile.absolutePath
         )
 
-    }*/
+    }
 }

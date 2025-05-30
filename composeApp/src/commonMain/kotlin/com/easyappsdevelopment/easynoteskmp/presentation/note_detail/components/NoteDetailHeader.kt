@@ -19,10 +19,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.EMPTY_DATE_TIME
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.formatDateTime
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.cancel_keyboard_text
+import easynoteskmp.composeapp.generated.resources.detailed_created_text
 import easynoteskmp.composeapp.generated.resources.detailed_edited_text
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -30,7 +34,7 @@ fun NoteDetailHeader(
     modifier: Modifier = Modifier,
     onBackClick: () -> Unit,
     onMenuClick: () -> Unit,
-    editedDate: LocalDate,
+    editedDate: LocalDateTime,
     colorScheme: AppColorScheme
 ) {
 
@@ -60,9 +64,9 @@ fun NoteDetailHeader(
         Box(modifier = Modifier
             .wrapContentSize()
         ){
-            if(editedDate != LocalDate(1999, 12, 31)) {
+            if(editedDate != EMPTY_DATE_TIME) {
                 Text(
-                    text = editedDate.toString(),
+                    text = stringResource(Res.string.detailed_edited_text) +  formatDateTime(editedDate),
                     color = colorScheme.noteDate
                 )
             }

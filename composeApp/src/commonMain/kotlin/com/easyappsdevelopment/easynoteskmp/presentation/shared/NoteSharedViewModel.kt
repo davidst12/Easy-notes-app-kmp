@@ -1,35 +1,63 @@
-package com.easyappsdevelopment.easynoteskmp.presentation.note_shared
+package com.easyappsdevelopment.easynoteskmp.presentation.shared
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.easyappsdevelopment.easynoteskmp.data.repository.IRepository
+import com.easyappsdevelopment.easynoteskmp.domain.repository.IPreferencesRepository
+import com.easyappsdevelopment.easynoteskmp.domain.repository.IRepository
 import com.easyappsdevelopment.easynoteskmp.domain.model.FontSize
 import com.easyappsdevelopment.easynoteskmp.domain.model.LayoutStyle
 import com.easyappsdevelopment.easynoteskmp.domain.model.Note
+import com.easyappsdevelopment.easynoteskmp.domain.model.SortOrder
 import com.easyappsdevelopment.easynoteskmp.domain.model.ThemeMode
+import com.easyappsdevelopment.easynoteskmp.domain.usecase.notes.NoteUseCases
+import com.easyappsdevelopment.easynoteskmp.domain.usecase.notes.UpdateNotesUseCase
+import com.easyappsdevelopment.easynoteskmp.domain.usecase.preferences.PreferencesUseCases
 import com.easyappsdevelopment.easynoteskmp.presentation.note_detail.NoteDetailScreenEvents
 import com.easyappsdevelopment.easynoteskmp.presentation.note_detail.NoteDetailScreenState
 import com.easyappsdevelopment.easynoteskmp.presentation.note_detail.components.NoteDetailMenuAction
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.NoteListScreenEvents
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.NoteListScreenState
-import com.easyappsdevelopment.easynoteskmp.presentation.note_list.SortOrder
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.HighlightTopBarItems
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.NoteListMenuAction
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.EMPTY_DATE_TIME
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.PROCESS_BEFORE_APP_STARTS
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.getCurrentTimeDate
+import easynoteskmp.composeapp.generated.resources.Res
+import easynoteskmp.composeapp.generated.resources.snackbar_exception_text
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.datetime.LocalDate
+import kotlinx.datetime.Clock
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import org.jetbrains.compose.resources.getString
 
 class NoteSharedViewModel(
-    private val repository: IRepository,
-    // private val preferencesRepository: IPreferencesRepository
+    private val notesUseCase: NoteUseCases,
+    private val preferencesUseCase: PreferencesUseCases
 ) : ViewModel()
 {
     // **************** Common attributes ******************* //
     private var currentTitleEdited: String = ""
-    private var currentBodyEdited: String = ""
+    private var currentBodyEdited : String = ""
+    private var lastNotesDeleted : List<Note> = emptyList()
+
+
+    // **************** Splash screen ******************* //
+    private val _isInitialized = MutableStateFlow(false)
+    val isInitialized: StateFlow<Boolean> = _isInitialized
+    private var processDoneBeforeStartingApp = 0
+
+
+    // **************** Preferences ******************* //
+    private val _preferencesState = MutableStateFlow(PreferencesState())
+    val preferencesState: StateFlow<PreferencesState> = _preferencesState
 
 
     // **************** NoteListScreen ******************* //
@@ -42,6 +70,8 @@ class NoteSharedViewModel(
             is NoteListScreenEvents.OnNoteClick -> { onNoteClick(event.note) }
             is NoteListScreenEvents.OnNoteLongClick -> { onNoteLongClick(event.note) }
             is NoteListScreenEvents.OnNewNoteClick -> { onNewNoteClick() }
+            is NoteListScreenEvents.OnDeleteNoteBySwipe -> { onDeleteNoteBySwipe(event.note) }
+            is NoteListScreenEvents.OnSaveLastDetailedNote -> { onSaveLastDetailedNote() }
             is NoteListScreenEvents.OnSearchStringChange -> { onSearchStringChange(event.searchString) }
             is NoteListScreenEvents.OnChangeNotesLayout -> { onChangeNotesLayout() }
             is NoteListScreenEvents.OnMenuClick -> { onMenuClick() }
@@ -53,7 +83,7 @@ class NoteSharedViewModel(
             is NoteListScreenEvents.OnNoteColorChange -> { onHighlightNoteColorChange(event.newColor) }
             is NoteListScreenEvents.OnNotePriorityChange -> { onHighlightNotePriorityChange(event.newPriority) }
             is NoteListScreenEvents.OnDialogDismiss -> { onDismissDialog() }
-            is NoteListScreenEvents.OnUnDoClick -> {}
+            is NoteListScreenEvents.OnUnDoClick -> { restoreLastDeletedNotes(event.restoreDeletedNotes) }
             is NoteListScreenEvents.OnNavigationConsumed -> { onNavigationConsumed() }
         }
     }
@@ -98,19 +128,66 @@ class NoteSharedViewModel(
         }
     }
 
+    private fun onDeleteNoteBySwipe(note: Note) {
+        _noteListScreenState.update { it.copy(isLoading = true) }
+        lastNotesDeleted = listOf(note)
+        viewModelScope.launch {
+            val succeed = notesUseCase.deleteNotes(listOf(note))
+            _noteListScreenState.update { it.copy(
+                isLoading = false,
+                recentlyDeletedNote = true)
+            }
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
+        }
+    }
+
+    private fun onSaveLastDetailedNote() {
+        if(!_noteListScreenState.value.isLastDetailedNoteSaved
+            && _noteDetailScreenState.value.note != null) {
+            viewModelScope.launch {
+                print("New note id: ${noteDetailScreenState.value.note!!.id}")
+                val succeed = if(noteDetailScreenState.value.note!!.id == -1L) {
+                    notesUseCase.addNotes(listOf(
+                        noteDetailScreenState.value.note!!.copy(
+                            id = 0L,
+                            title = currentTitleEdited,
+                            body = currentBodyEdited,
+                            modificationDate = getCurrentTimeDate()
+                        ))
+                    )
+                } else {
+                    notesUseCase.updateNotes( listOf(
+                        noteDetailScreenState.value.note!!.copy(
+                            title = currentTitleEdited,
+                            body = currentBodyEdited,
+                            modificationDate = getCurrentTimeDate()
+                        )
+                    ))
+                }
+                _noteDetailScreenState.update {
+                    it.copy(
+                        note = null,
+                    )
+                }
+                _noteListScreenState.update { it.copy(isLastDetailedNoteSaved = true) }
+                if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
+            }
+        }
+    }
+
     private fun onSearchStringChange(newSearchString: String) {
-        _noteListScreenState.update { it.copy(searchString = newSearchString) }
+        _noteListScreenState.update { it.copy(
+            searchString = newSearchString,
+        ) }
     }
 
     private fun onChangeNotesLayout() {
-        _noteListScreenState.update {
-            it.copy(
-                notesLayout = if (it.notesLayout == LayoutStyle.LIST) {
-                    LayoutStyle.GRID
-                } else {
-                    LayoutStyle.LIST
-                }
-            )
+        val newLayout =
+            if (_preferencesState.value.userPreferences.layoutStyle == LayoutStyle.LIST) LayoutStyle.GRID
+            else LayoutStyle.LIST
+        viewModelScope.launch {
+            val succeed = preferencesUseCase.updateLayoutStyle(newLayout)
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
         }
     }
 
@@ -145,15 +222,24 @@ class NoteSharedViewModel(
     }
 
     private fun onAppThemeChange(newTheme: ThemeMode) {
-        // preferences call
+        viewModelScope.launch {
+            val succeed = preferencesUseCase.updateTheme(newTheme)
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
+        }
     }
 
     private fun onAppFontSizeChange(newFontSize: FontSize) {
-
+        viewModelScope.launch {
+            val succeed = preferencesUseCase.updateFontSize(newFontSize)
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
+        }
     }
 
     private fun onAppNotesOrderChange(newOrder: SortOrder) {
-
+        viewModelScope.launch {
+            val succeed = preferencesUseCase.updateSortOrder(newOrder)
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
+        }
     }
 
     private fun onHighlightItemClick(highlightItem: HighlightTopBarItems) {
@@ -183,8 +269,10 @@ class NoteSharedViewModel(
     private fun onHighlightNoteColorChange(newColor: Int) {
         _noteListScreenState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
-            repository.updateNote(_noteListScreenState.value.notesList.first { n -> n.isHighlighted }
-                .copy(noteTheme = newColor, isHighlighted = false))
+            val succeed = notesUseCase.updateNotes(listOf(
+                _noteListScreenState.value.notesList.first { n -> n.isHighlighted }
+                    .copy(noteTheme = newColor, isHighlighted = false)
+            ))
             _noteListScreenState.update { it.copy(
                 isLoading = false,
                 isNotesColorDialogVisible = false,
@@ -194,38 +282,48 @@ class NoteSharedViewModel(
                     } else n
                 }
             ) }
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
         }
     }
 
     private fun onHighlightNotePriorityChange(newPriority: Int) {
         _noteListScreenState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
-            repository.updateNote(_noteListScreenState.value.notesList.first { n -> n.isHighlighted }
-                .copy(priority = newPriority, isHighlighted = false))
+            val succeed = notesUseCase.updateNotes(listOf(
+                _noteListScreenState.value.notesList.first { n -> n.isHighlighted }
+                    .copy(priority = newPriority, isHighlighted = false)
+            ))
             _noteListScreenState.update { it.copy(
                 isLoading = false,
                 isNotesColorDialogVisible = false,
             ) }
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
         }
     }
 
     private fun onHighlightNotesPinChange() {
         _noteListScreenState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
-            repository.updateNotes(_noteListScreenState.value.notesList.filter { n -> n.isHighlighted }.map {
+            val succeed = notesUseCase.updateNotes(_noteListScreenState.value.notesList.filter { n -> n.isHighlighted }.map {
                 n -> n.copy(isPinned = !n.isPinned, isHighlighted = false)
             })
             _noteListScreenState.update { it.copy(
                 isLoading = false,
             ) }
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
         }
     }
 
     private fun onHighlightDeleteNotes() {
         _noteListScreenState.update { it.copy(isLoading = true) }
+        lastNotesDeleted = _noteListScreenState.value.notesList.filter { n -> n.isHighlighted }
         viewModelScope.launch {
-            repository.deleteNotes(_noteListScreenState.value.notesList.filter { n -> n.isHighlighted } )
-            _noteListScreenState.update { it.copy(isLoading = false) }
+            val succeed = notesUseCase.deleteNotes(lastNotesDeleted)
+            _noteListScreenState.update { it.copy(
+                isLoading = false,
+                recentlyDeletedNote = true)
+            }
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
         }
     }
 
@@ -240,13 +338,15 @@ class NoteSharedViewModel(
     }
 
     private fun onNavigationConsumed() {
-        clearHighlightNotes()
+        clearNoteListState()
+        restoreLastDeletedNotes(false)
         _noteListScreenState.update { it.copy(canNavigateForward = false) }
     }
 
-    private fun clearHighlightNotes() {
+    private fun clearNoteListState() {
         _noteListScreenState.update { it.copy(
-            notesList = it.notesList.map { n -> n.copy(isHighlighted = false) }
+            notesList = it.notesList.map { n -> n.copy(isHighlighted = false) },
+            searchString = "",
         ) }
     }
 
@@ -254,8 +354,8 @@ class NoteSharedViewModel(
         val pinnedList = newList.filter { n -> n.isPinned }
         val notPinnedList = newList.filter { n -> !n.isPinned }
 
-        val shortedList = sortNotesBy(pinnedList, _noteListScreenState.value.notesOrder) +
-                sortNotesBy(notPinnedList, _noteListScreenState.value.notesOrder)
+        val shortedList = sortNotesBy(pinnedList, _preferencesState.value.userPreferences.notesOrder) +
+                sortNotesBy(notPinnedList, _preferencesState.value.userPreferences.notesOrder)
 
         _noteListScreenState.update { it.copy(
             notesList = shortedList
@@ -263,7 +363,12 @@ class NoteSharedViewModel(
     }
 
     private fun sortNotesBy(list: List<Note>, order: SortOrder) : List<Note> {
-        return list
+        return when (order) {
+            SortOrder.DATE_NEWEST_FIRST -> list.sortedByDescending { it.creationDate }
+            SortOrder.DATE_OLDEST_FIRST -> list.sortedBy { it.creationDate }
+            SortOrder.PRIORITY_HIGH_FIRST -> list.sortedByDescending { it.priority }
+            SortOrder.PRIORITY_LOW_FIRST -> list.sortedBy { it.priority }
+        }
     }
 
     // **************** NoteDetailScreen ******************* //
@@ -292,28 +397,32 @@ class NoteSharedViewModel(
     private fun onSaveNote() {
         viewModelScope.launch {
             print("New note id: ${noteDetailScreenState.value.note!!.id}")
-            if(noteDetailScreenState.value.note!!.id == -1L) {
-                repository.addNote(
+            val succeed = if(noteDetailScreenState.value.note!!.id == -1L) {
+                notesUseCase.addNotes(listOf(
                     noteDetailScreenState.value.note!!.copy(
-                        id = _noteListScreenState.value.notesList.size.toLong()+1L,
+                        id = 0L,
                         title = currentTitleEdited,
-                        body = currentBodyEdited
-                    )
+                        body = currentBodyEdited,
+                        modificationDate = getCurrentTimeDate()
+                    ))
                 )
             } else {
-                repository.updateNote(
+                notesUseCase.updateNotes( listOf(
                     noteDetailScreenState.value.note!!.copy(
                         title = currentTitleEdited,
-                        body = currentBodyEdited
+                        body = currentBodyEdited,
+                        modificationDate = getCurrentTimeDate()
                     )
-                )
+                ))
             }
             _noteDetailScreenState.update {
                 it.copy(
-                    isSaved = true,
+                    note = null,
                     canNavigateBackward = true
                 )
             }
+            _noteListScreenState.update { it.copy(isLastDetailedNoteSaved = true) }
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
         }
     }
 
@@ -374,18 +483,24 @@ class NoteSharedViewModel(
     }
 
     private fun deleteDetailedNote() {
+        lastNotesDeleted = listOf(_noteDetailScreenState.value.note!!)
         viewModelScope.launch {
             _noteDetailScreenState.update { it.copy(
                 isMenuVisible = false,
                 isLoading = true
             ) }
-            repository.deleteNotes(listOf(_noteDetailScreenState.value.note!!))
+            val succeed = notesUseCase.deleteNotes(listOf(_noteDetailScreenState.value.note!!))
             _noteDetailScreenState.update {
                 it.copy(
-                    isSaved = true,
+                    note = null,
                     canNavigateBackward = true
                 )
             }
+            if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
+            else _noteListScreenState.update { it.copy(
+                recentlyDeletedNote = true,
+                isLastDetailedNoteSaved = true
+            ) }
         }
     }
 
@@ -396,14 +511,16 @@ class NoteSharedViewModel(
         _noteListScreenState.update { it.copy(isLoading = true) }
 
         viewModelScope.launch {
-            repository.getList().collect { noteList ->
+            notesUseCase.getNotes()?.collect { noteList ->
                 updateSortOrder(noteList)
-            }
+                incrementProcessDoneBeforeStartingApp()
+            } ?: showErrorMessage(getString(Res.string.snackbar_exception_text))
         }
     }
 
     fun loadNoteById(noteId: Long) {
         _noteDetailScreenState.update { it.copy(isLoading = true) }
+        _noteListScreenState.update { it.copy(isLastDetailedNoteSaved = false) }
 
         print("Note id: $noteId")
 
@@ -413,16 +530,24 @@ class NoteSharedViewModel(
         }
 
         viewModelScope.launch {
-            val note = repository.getNoteById(noteId)
+            val note = notesUseCase.getNoteById(noteId)
             _noteDetailScreenState.update {
                 it.copy(
                     note = note,
                     isLoading = false,
-                    isSaved = false,
                 )
             }
             currentTitleEdited = note?.title ?: ""
             currentBodyEdited = note?.body ?: ""
+
+            if(note == null) {
+                showErrorMessage(getString(Res.string.snackbar_exception_text))
+                _noteDetailScreenState.update {
+                    it.copy(
+                        canNavigateBackward = true,
+                    )
+                }
+            }
         }
     }
 
@@ -431,7 +556,6 @@ class NoteSharedViewModel(
             it.copy(
                 note = getEmptyNote(),
                 isLoading = false,
-                isSaved = false,
             )
         }
         currentTitleEdited = ""
@@ -443,8 +567,8 @@ class NoteSharedViewModel(
             id = -1L,
             title = "",
             body = "",
-            creationDate = LocalDate(2025, 5, 5),
-            modificationDate = LocalDate(2025, 5, 5),
+            creationDate = getCurrentTimeDate(),
+            modificationDate = getCurrentTimeDate(),
             isPinned = false,
             isPrivate = false,
             isHighlighted = false,
@@ -453,15 +577,62 @@ class NoteSharedViewModel(
         )
     }
 
-    private fun deleteNotes(notes: List<Note>) : Boolean {
-        viewModelScope.launch {
-            repository.deleteNotes(notes)
+    private fun restoreLastDeletedNotes(restoreDeletedNotes : Boolean) {
+        if(restoreDeletedNotes) {
+            _noteListScreenState.update { it.copy(isLoading = true) }
+            viewModelScope.launch {
+                val succeed = notesUseCase.addNotes(lastNotesDeleted)
+                _noteListScreenState.update { it.copy(
+                    isLoading = false,
+                    recentlyDeletedNote = false
+                ) }
+                lastNotesDeleted = emptyList()
+                if(!succeed) showErrorMessage(getString(Res.string.snackbar_exception_text))
+            }
+        } else {
+            lastNotesDeleted = emptyList()
+            _noteListScreenState.update { it.copy(
+                recentlyDeletedNote = false
+            ) }
         }
-        return true
+    }
+
+    private fun loadPreferences() {
+        viewModelScope.launch {
+            preferencesUseCase.getPreferences().collect { preferences ->
+                _preferencesState.update {
+                    it.copy(userPreferences = preferences)
+                }
+                incrementProcessDoneBeforeStartingApp()
+                updateSortOrder(_noteListScreenState.value.notesList)
+            }
+        }
+    }
+
+    private fun showErrorMessage(message: String) {
+        viewModelScope.launch {
+            _noteListScreenState.update { it.copy(
+                snackBarErrorText = message
+            ) }
+            delay(200)
+            _noteListScreenState.update { it.copy(
+                snackBarErrorText = ""
+            ) }
+        }
+    }
+
+    private fun incrementProcessDoneBeforeStartingApp() {
+        if(processDoneBeforeStartingApp == PROCESS_BEFORE_APP_STARTS) return
+
+        processDoneBeforeStartingApp++
+        if(processDoneBeforeStartingApp == PROCESS_BEFORE_APP_STARTS) {
+            _isInitialized.value = true
+        }
     }
 
     init {
         loadNotes()
+        loadPreferences()
     }
 
 }

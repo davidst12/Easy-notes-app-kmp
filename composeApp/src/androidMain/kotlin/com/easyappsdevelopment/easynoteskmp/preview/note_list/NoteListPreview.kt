@@ -16,7 +16,7 @@ import kotlinx.datetime.LocalDate
 @Preview(showBackground = true)
 @Composable
 fun NoteItemCardPreview() {
-    val exampleNote = Note(
+    /*val exampleNote = Note(
         id = 1,
         title = "Ejemplo de nota",
         body = "Este es el contenido simulado de una nota.",
@@ -33,14 +33,14 @@ fun NoteItemCardPreview() {
         theme = ThemeMode.LIGHT,
         fontSize = MEDIUM,
         layoutStyle = LayoutStyle.LIST,
-    )
+    )*/
 
-    MaterialTheme {
+    /*MaterialTheme {
         NoteItemCard(
             note = exampleNote,
             onNoteClick = {},
             onNoteLongClick = {},
             preferences = examplePreferences,
         )
-    }
+    }*/
 }

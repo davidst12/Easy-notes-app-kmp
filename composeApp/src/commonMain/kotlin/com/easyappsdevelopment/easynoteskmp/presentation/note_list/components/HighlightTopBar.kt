@@ -46,6 +46,7 @@ fun HighlightTopBar(
         modifier = Modifier
             .fillMaxWidth()
             .height(90.dp)
+            .background(colorScheme.screenBackground)
             .padding(
                 start = 12.dp,
                 end = 12.dp,

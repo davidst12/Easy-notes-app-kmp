@@ -13,6 +13,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.EMPTY_DATE_TIME
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.formatDate
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.detailed_created_text
 import kotlinx.datetime.LocalDate
@@ -39,9 +41,9 @@ fun NoteDetailFooter(
         Box(modifier = Modifier
             .wrapContentSize()
         ){
-            if(creationDate != LocalDate(1999, 12, 31)){
+            if(creationDate != EMPTY_DATE_TIME){
                 Text(
-                    text = creationDate.toString(),
+                    text = stringResource(Res.string.detailed_created_text) + formatDate(creationDate),
                     color = colorScheme.noteDate
                 )
             }

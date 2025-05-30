@@ -6,7 +6,6 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import com.easyappsdevelopment.easynoteskmp.data.model.NoteEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -16,7 +15,7 @@ interface NoteDao {
     fun getNotesList(): Flow<List<NoteEntity>>
 
     @Query("Select * FROM NoteEntity WHERE id = :noteId")
-    suspend fun getNoteById(noteId: Int): NoteEntity?
+    suspend fun getNoteById(noteId: Long): NoteEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addNewNote(note: NoteEntity)
@@ -26,6 +25,9 @@ interface NoteDao {
 
     @Update()
     suspend fun updateNote(note: NoteEntity)
+
+    @Update()
+    suspend fun updateNotes(vararg notes: NoteEntity)
 
     @Delete
     suspend fun deleteNote(note: NoteEntity)

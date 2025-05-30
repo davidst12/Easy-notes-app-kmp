@@ -1,16 +1,17 @@
 package com.easyappsdevelopment.easynoteskmp.data.mapper
 
 import com.easyappsdevelopment.easynoteskmp.domain.model.Note
-import com.easyappsdevelopment.easynoteskmp.data.model.NoteEntity
+import com.easyappsdevelopment.easynoteskmp.data.local.database.NoteEntity
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 
 fun NoteEntity.toNote(): Note {
     return Note(
         id = id,
         title = title,
         body = body,
-        creationDate = LocalDate.parse(creationDate),
-        modificationDate = LocalDate.parse(modificationDate),
+        creationDate = LocalDateTime.parse(creationDate),
+        modificationDate = LocalDateTime.parse(modificationDate),
         isPinned = isPinned,
         isPrivate = isPrivate,
         isHighlighted = false,

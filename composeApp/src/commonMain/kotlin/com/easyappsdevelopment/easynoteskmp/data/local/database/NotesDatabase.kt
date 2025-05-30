@@ -2,8 +2,6 @@ package com.easyappsdevelopment.easynoteskmp.data.local.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import com.easyappsdevelopment.easynoteskmp.data.model.NoteEntity
-import com.easyappsdevelopment.easynoteskmp.domain.model.Note
 
 const val DATABASE_NAME = "notes.db"
 

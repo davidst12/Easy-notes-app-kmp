@@ -15,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.domain.model.Note
 import com.easyappsdevelopment.easynoteskmp.domain.model.UserPreferences
-import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppThemeProvider
 
 @Composable
@@ -23,6 +22,7 @@ fun NotesLazyColumn(
     notesList: List<Note>,
     onNoteClick: (note: Note) -> Unit,
     onNoteLongClick: (note: Note) -> Unit,
+    onDeleteNote: (note: Note) -> Unit,
     preferences: UserPreferences,
 ) {
 
@@ -44,10 +44,17 @@ fun NotesLazyColumn(
                 notesList,
                 key = {i, it -> it.id}
             ){ i, note ->
-                NoteItemCard(
+                /*NoteItemCard(
                     note = note,
                     onNoteClick = {onNoteClick(note)},
                     onNoteLongClick = {onNoteLongClick(note)},
+                    preferences = preferences,
+                )*/
+                SwipeNoteItemCard(
+                    note = note,
+                    onNoteClick = {onNoteClick(note)},
+                    onNoteLongClick = {onNoteLongClick(note)},
+                    onDeleteNote = {onDeleteNote(note)},
                     preferences = preferences,
                 )
                 if(notesList.lastIndex != i && note.isPinned && !notesList[i + 1].isPinned) {

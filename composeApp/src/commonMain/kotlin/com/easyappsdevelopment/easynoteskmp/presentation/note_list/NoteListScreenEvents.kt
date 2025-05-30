@@ -2,6 +2,7 @@ package com.easyappsdevelopment.easynoteskmp.presentation.note_list
 
 import com.easyappsdevelopment.easynoteskmp.domain.model.FontSize
 import com.easyappsdevelopment.easynoteskmp.domain.model.Note
+import com.easyappsdevelopment.easynoteskmp.domain.model.SortOrder
 import com.easyappsdevelopment.easynoteskmp.domain.model.ThemeMode
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.HighlightTopBarItems
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.NoteListMenuAction
@@ -10,6 +11,9 @@ interface NoteListScreenEvents {
     data class  OnNoteClick           (val note: Note)                          : NoteListScreenEvents
     data class  OnNoteLongClick       (val note: Note)                          : NoteListScreenEvents
     data object OnNewNoteClick                                                  : NoteListScreenEvents
+    data class  OnDeleteNoteBySwipe   (val note: Note)                          : NoteListScreenEvents
+
+    data object OnSaveLastDetailedNote                                          : NoteListScreenEvents
 
     data class  OnSearchStringChange  (val searchString: String)                : NoteListScreenEvents
     data object OnChangeNotesLayout                                             : NoteListScreenEvents
@@ -25,6 +29,6 @@ interface NoteListScreenEvents {
     data class OnNotePriorityChange   (val newPriority: Int)                    : NoteListScreenEvents
 
     data object OnDialogDismiss                                                 : NoteListScreenEvents
-    data object OnUnDoClick                                                     : NoteListScreenEvents
+    data class  OnUnDoClick           (val restoreDeletedNotes: Boolean)        : NoteListScreenEvents
     data object OnNavigationConsumed                                            : NoteListScreenEvents
 }

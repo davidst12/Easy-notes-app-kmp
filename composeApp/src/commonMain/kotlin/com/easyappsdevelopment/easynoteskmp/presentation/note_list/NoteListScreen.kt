@@ -6,53 +6,66 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Divider
 import androidx.compose.material.Scaffold
+import androidx.compose.material.SnackbarHost
+import androidx.compose.material.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.easyappsdevelopment.easynoteskmp.domain.model.LayoutStyle
-import com.easyappsdevelopment.easynoteskmp.domain.model.UserPreferences
 import com.easyappsdevelopment.easynoteskmp.presentation.dialogs.FontSizeDialog
 import com.easyappsdevelopment.easynoteskmp.presentation.dialogs.NoteItemColorsDialog
 import com.easyappsdevelopment.easynoteskmp.presentation.dialogs.OrderDialog
 import com.easyappsdevelopment.easynoteskmp.presentation.dialogs.PriorityDialog
 import com.easyappsdevelopment.easynoteskmp.presentation.dialogs.ThemeDialog
+import com.easyappsdevelopment.easynoteskmp.presentation.snackbar.ErrorSnackBar
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.FloatingAddNoteButton
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.HighlightTopBar
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.NoteListMenu
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.NotesLazyColumn
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.NotesLazyGridColumn
 import com.easyappsdevelopment.easynoteskmp.presentation.note_list.components.SearchTopBar
-import com.easyappsdevelopment.easynoteskmp.presentation.note_shared.NoteSharedViewModel
+import com.easyappsdevelopment.easynoteskmp.presentation.snackbar.UnDoSnackBar
+import com.easyappsdevelopment.easynoteskmp.presentation.shared.NoteSharedViewModel
+import com.easyappsdevelopment.easynoteskmp.presentation.shared.PreferencesState
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppThemeProvider
 
 @Composable
 fun NoteListScreenRoot(
     viewModel: NoteSharedViewModel,
     navigateForward: (Long) -> Unit,
-    preferences: UserPreferences
 ) {
     val state = viewModel.noteListScreenState.collectAsStateWithLifecycle()
+    val preferencesState = viewModel.preferencesState.collectAsStateWithLifecycle()
+
     NoteListScreen(
         state = state.value,
+        preferencesState = preferencesState.value,
         onEvent = viewModel::onNoteListScreenEvent,
         navigateForward = navigateForward,
-        preferences = preferences
     )
 }
 
 @Composable
 fun NoteListScreen(
     state: NoteListScreenState,
+    preferencesState: PreferencesState,
     onEvent: (NoteListScreenEvents) -> Unit,
     navigateForward: (Long) -> Unit,
-    preferences: UserPreferences
 ) {
 
-    val colorScheme = AppThemeProvider.getAppColorScheme(preferences.theme)
+    val colorScheme = AppThemeProvider.getAppColorScheme(preferencesState.userPreferences.theme)
+
+    val snackBarHostState = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
+        snackbarHost = {
+            SnackbarHost(hostState = snackBarHostState)
+       },
         topBar = {
             if(state.notesList.any {it -> it.isHighlighted }) {
                 HighlightTopBar(
@@ -68,7 +81,7 @@ fun NoteListScreen(
                     onSearchStringChange = {
                         onEvent(NoteListScreenEvents.OnSearchStringChange(it))
                     },
-                    notesLayout = state.notesLayout,
+                    notesLayout = preferencesState.userPreferences.layoutStyle,
                     onChangeLayoutClick = {
                         onEvent(NoteListScreenEvents.OnChangeNotesLayout)
                     },
@@ -95,19 +108,31 @@ fun NoteListScreen(
                     modifier = Modifier.padding(start = 8.dp, end = 8.dp),
                     color = colorScheme.noteBackground
                 )
-                if(state.notesLayout == LayoutStyle.LIST){
+                val listToShow = if(state.searchString.isEmpty()) state.notesList
+                    else state.notesList.filter {
+                        it.title.contains(state.searchString, true)
+                                || it.body.contains(state.searchString, true)
+                    }
+                if(preferencesState.userPreferences.layoutStyle == LayoutStyle.LIST){
                     NotesLazyColumn(
-                        notesList = state.notesList,
-                        onNoteClick = { onEvent(NoteListScreenEvents.OnNoteClick(it)) },
+                        notesList = listToShow,
+                        onNoteClick = {
+                            println("HOLAAAAAAAAAAAAAAAA -->")
+                            onEvent(NoteListScreenEvents.OnNoteClick(it))
+                                      },
                         onNoteLongClick = { onEvent(NoteListScreenEvents.OnNoteLongClick(it)) },
-                        preferences = preferences,
+                        onDeleteNote = { onEvent(NoteListScreenEvents.OnDeleteNoteBySwipe(it)) },
+                        preferences = preferencesState.userPreferences,
                     )
                 } else {
                     NotesLazyGridColumn(
-                        notesList = state.notesList,
-                        onNoteClick = { onEvent(NoteListScreenEvents.OnNoteClick(it)) },
+                        notesList = listToShow,
+                        onNoteClick = {
+                            println("HOLAAAAAAAAAAAAAAAA -->")
+                            onEvent(NoteListScreenEvents.OnNoteClick(it)) }
+                        ,
                         onNoteLongClick = { onEvent(NoteListScreenEvents.OnNoteLongClick(it)) },
-                        preferences = preferences,
+                        preferences = preferencesState.userPreferences,
                     )
                 }
             }
@@ -116,7 +141,9 @@ fun NoteListScreen(
 
     // **************** Navigation ******************* //
     LaunchedEffect(state.canNavigateForward, state.noteIdToNavigate){
+        println("HOLAAAAAAAAAAAAAAAA ------>")
         if(state.canNavigateForward) {
+            println("HOLAAAAAAAAAAAAAAAA full")
             navigateForward(state.noteIdToNavigate)
             onEvent(NoteListScreenEvents.OnNavigationConsumed)
         }
@@ -135,7 +162,7 @@ fun NoteListScreen(
 
     if(state.isThemeDialogVisible) {
         ThemeDialog(
-            currentAppTheme = preferences.theme,
+            currentAppTheme = preferencesState.userPreferences.theme,
             onAccept = {
                 onEvent(NoteListScreenEvents.OnAppThemeChange(it))
             },
@@ -149,7 +176,7 @@ fun NoteListScreen(
 
     if(state.isFontSizeDialogVisible) {
         FontSizeDialog(
-            currentAppFontSize = preferences.fontSize,
+            currentAppFontSize = preferencesState.userPreferences.fontSize,
             onAccept = {
                 onEvent(NoteListScreenEvents.OnAppFontSizeChange(it))
             },
@@ -162,7 +189,7 @@ fun NoteListScreen(
 
     if(state.isNotesOrderDialogVisible) {
         OrderDialog(
-            currentAppNotesOrder = preferences.notesOrder,
+            currentAppNotesOrder = preferencesState.userPreferences.notesOrder,
             onAccept = {
                 onEvent(NoteListScreenEvents.OnAppNotesOrderChange(it))
             },
@@ -184,11 +211,43 @@ fun NoteListScreen(
 
     if(state.isNotesColorDialogVisible) {
         NoteItemColorsDialog(
-            currentAppTheme = preferences.theme,
+            currentAppTheme = preferencesState.userPreferences.theme,
             currentNoteTheme = state.notesList.find { n -> n.isHighlighted }?.noteTheme ?: 0,
             onAccept = { onEvent(NoteListScreenEvents.OnNoteColorChange(it)) },
             closeDialog = { onEvent(NoteListScreenEvents.OnDialogDismiss) },
             colorScheme = colorScheme
         )
     }
+
+    // **************** SnackBar ******************* //
+    LaunchedEffect(state.recentlyDeletedNote) {
+        if(state.recentlyDeletedNote) {
+            UnDoSnackBar(
+                coroutineScope = coroutineScope,
+                snackBarHostState = snackBarHostState,
+                onAction = {
+                    onEvent(NoteListScreenEvents.OnUnDoClick(it))
+                }
+            )
+        }
+    }
+
+    LaunchedEffect(state.snackBarErrorText) {
+        if(state.snackBarErrorText.isNotEmpty()) {
+            ErrorSnackBar(
+                coroutineScope = coroutineScope,
+                snackBarHostState = snackBarHostState,
+                message = state.snackBarErrorText
+            )
+        }
+    }
+
+    // **************** Handle back button from detail screen ******************* //
+    LaunchedEffect(true) {
+        if(!state.isLastDetailedNoteSaved) {
+            println("HOLAAAAAAAAAAAAAAAA")
+            onEvent(NoteListScreenEvents.OnSaveLastDetailedNote)
+        }
+    }
+
 }

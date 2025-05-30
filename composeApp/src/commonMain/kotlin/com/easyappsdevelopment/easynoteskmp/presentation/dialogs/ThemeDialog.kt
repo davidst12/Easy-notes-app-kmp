@@ -29,7 +29,6 @@ import easynoteskmp.composeapp.generated.resources.dialog_theme_dark_option
 import easynoteskmp.composeapp.generated.resources.dialog_theme_light_option
 import easynoteskmp.composeapp.generated.resources.dialog_theme_system_option
 import easynoteskmp.composeapp.generated.resources.dialog_theme_title
-import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesHandler
 import com.easyappsdevelopment.easynoteskmp.domain.model.ThemeMode
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
 import org.jetbrains.compose.resources.stringResource

@@ -1,8 +1,6 @@
 package com.easyappsdevelopment.easynoteskmp.presentation.note_detail
 
 import com.easyappsdevelopment.easynoteskmp.presentation.note_detail.components.NoteDetailMenuAction
-import com.easyappsdevelopment.easynoteskmp.presentation.note_list.NoteListScreenEvents
-import com.easyappsdevelopment.easynoteskmp.presentation.note_list.SortOrder
 
 interface NoteDetailScreenEvents {
     data class OnNoteTextsChange(val title: String, val body: String)     : NoteDetailScreenEvents

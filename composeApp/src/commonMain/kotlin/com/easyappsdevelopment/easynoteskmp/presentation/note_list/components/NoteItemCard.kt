@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.easyappsdevelopment.easynoteskmp.domain.model.FontSize
@@ -41,9 +42,12 @@ import com.easyappsdevelopment.easynoteskmp.domain.model.Note
 import com.easyappsdevelopment.easynoteskmp.domain.model.UserPreferences
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppThemeProvider
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.note.NoteThemeProvider
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.EMPTY_DATE_TIME
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.formatDate
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.getFontSizeMultiplier
+import com.easyappsdevelopment.easynoteskmp.presentation.utils.getNotePriorityColor
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.keep_icon
-import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.vectorResource
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -62,18 +66,9 @@ fun NoteItemCard(
         appTheme = preferences.theme,
     )
 
-    val fontSize = when (preferences.fontSize) {
-        FontSize.SMALL -> 0.8
-        FontSize.MEDIUM -> 1.0
-        FontSize.LARGE -> 1.2
-    }
+    val fontSizeMultiplier = getFontSizeMultiplier(preferences.fontSize)
 
-    val priorityColor = when(note.priority){
-        1 -> Color.Yellow
-        2 -> Color(0xFFFFA500)
-        3 -> Color.Red
-        else -> Color.Transparent
-    }
+    val priorityColor = getNotePriorityColor(note.priority)
 
     Card(
         modifier = Modifier
@@ -113,23 +108,24 @@ fun NoteItemCard(
                 if(note.title.isNotEmpty()){
                     Text(
                         text = note.title,
-                        fontSize = 24.sp * fontSize,
+                        fontSize = 24.sp * fontSizeMultiplier,
                         color = noteColorScheme.titleColor,
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = FontFamily.Default,
                         fontStyle = FontStyle.Normal,
                         modifier = Modifier.padding(end = 12.dp),
-                        lineHeight = (24.sp * fontSize) * 1.4
+                        lineHeight = (24.sp * fontSizeMultiplier) * 1.4
                     )
                     Spacer(modifier = Modifier.padding(8.dp))
                 }
                 if(note.body.isNotEmpty()){
                     Text(
                         text = note.body,
-                        fontSize = 16.sp * fontSize,
+                        fontSize = 16.sp * fontSizeMultiplier,
                         color = noteColorScheme.bodyTextColor,
-                        modifier = Modifier.padding(end = (4*fontSize).dp),
-                        lineHeight = (15.sp * fontSize) * 1.4
+                        modifier = Modifier.padding(end = (4*fontSizeMultiplier).dp),
+                        lineHeight = (15.sp * fontSizeMultiplier) * 1.4,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
@@ -141,9 +137,9 @@ fun NoteItemCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.End
             ){
-                if(note.creationDate != LocalDate(1999, 12, 31)) {
+                if(note.creationDate != EMPTY_DATE_TIME) {
                     Text(
-                        text = note.creationDate.toString(),
+                        text = formatDate(note.creationDate.date),
                         fontSize = 12.sp,
                         color = noteColorScheme.titleColor,
                     )

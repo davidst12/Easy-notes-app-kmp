@@ -56,6 +56,7 @@ fun SearchTopBar(
         modifier = modifier
             .fillMaxWidth()
             .height(90.dp)
+            .background(colorScheme.screenBackground)
             .padding(
                 start = 16.dp,
                 end = 10.dp,
