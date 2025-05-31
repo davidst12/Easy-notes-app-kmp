@@ -144,6 +144,7 @@ fun NoteDetailContent(
                         if (event.isFocused) {
                             coroutineScope.launch {
                                 try {
+                                    delay(200)
                                     val cursorOffset = textLayoutResult
                                         ?.getCursorRect(bodyCurrentValue.selection.start)
                                         ?.top

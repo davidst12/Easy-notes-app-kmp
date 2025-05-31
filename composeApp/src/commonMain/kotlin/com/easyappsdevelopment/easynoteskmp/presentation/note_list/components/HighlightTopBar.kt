@@ -43,7 +43,7 @@ fun HighlightTopBar(
     colorScheme: AppColorScheme
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(90.dp)
             .background(colorScheme.screenBackground)

@@ -2,8 +2,12 @@ package com.easyappsdevelopment.easynoteskmp.presentation.note_list
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material.Divider
 import androidx.compose.material.Scaffold
 import androidx.compose.material.SnackbarHost
@@ -63,6 +67,8 @@ fun NoteListScreen(
     val coroutineScope = rememberCoroutineScope()
 
     Scaffold(
+        backgroundColor = colorScheme.screenBackground,
+        modifier = Modifier.statusBarsPadding().imePadding(),
         snackbarHost = {
             SnackbarHost(hostState = snackBarHostState)
        },
@@ -117,7 +123,6 @@ fun NoteListScreen(
                     NotesLazyColumn(
                         notesList = listToShow,
                         onNoteClick = {
-                            println("HOLAAAAAAAAAAAAAAAA -->")
                             onEvent(NoteListScreenEvents.OnNoteClick(it))
                                       },
                         onNoteLongClick = { onEvent(NoteListScreenEvents.OnNoteLongClick(it)) },
@@ -128,7 +133,6 @@ fun NoteListScreen(
                     NotesLazyGridColumn(
                         notesList = listToShow,
                         onNoteClick = {
-                            println("HOLAAAAAAAAAAAAAAAA -->")
                             onEvent(NoteListScreenEvents.OnNoteClick(it)) }
                         ,
                         onNoteLongClick = { onEvent(NoteListScreenEvents.OnNoteLongClick(it)) },
@@ -141,9 +145,7 @@ fun NoteListScreen(
 
     // **************** Navigation ******************* //
     LaunchedEffect(state.canNavigateForward, state.noteIdToNavigate){
-        println("HOLAAAAAAAAAAAAAAAA ------>")
         if(state.canNavigateForward) {
-            println("HOLAAAAAAAAAAAAAAAA full")
             navigateForward(state.noteIdToNavigate)
             onEvent(NoteListScreenEvents.OnNavigationConsumed)
         }
@@ -245,7 +247,6 @@ fun NoteListScreen(
     // **************** Handle back button from detail screen ******************* //
     LaunchedEffect(true) {
         if(!state.isLastDetailedNoteSaved) {
-            println("HOLAAAAAAAAAAAAAAAA")
             onEvent(NoteListScreenEvents.OnSaveLastDetailedNote)
         }
     }

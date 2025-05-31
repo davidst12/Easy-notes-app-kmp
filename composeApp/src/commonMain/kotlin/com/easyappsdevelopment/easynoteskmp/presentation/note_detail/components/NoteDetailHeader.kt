@@ -39,7 +39,7 @@ fun NoteDetailHeader(
 ) {
 
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .wrapContentHeight()
             .padding(

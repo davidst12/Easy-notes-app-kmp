@@ -4,8 +4,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,6 +58,8 @@ fun NoteDetailScreen(
     val appColorScheme = AppThemeProvider.getAppColorScheme(preferencesState.userPreferences.theme)
 
     Scaffold(
+        backgroundColor = appColorScheme.screenBackground,
+        modifier = Modifier.statusBarsPadding().imePadding(),
         floatingActionButton = {
             FloatingSaveNoteButton(
                 onClick = { onEvent(NoteDetailScreenEvents.OnNoteSaveClick) },
