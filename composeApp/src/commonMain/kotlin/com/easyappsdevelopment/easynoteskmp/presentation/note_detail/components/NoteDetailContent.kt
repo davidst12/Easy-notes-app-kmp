@@ -143,12 +143,16 @@ fun NoteDetailContent(
                     .onFocusEvent { event ->
                         if (event.isFocused) {
                             coroutineScope.launch {
-                                val cursorOffset = textLayoutResult
-                                    ?.getCursorRect(bodyCurrentValue.selection.start)
-                                    ?.top
-                                if (cursorOffset != null) {
-                                    val offsetExtra = with(density) { 100.dp.toPx() }
-                                    scrollState.animateScrollTo((cursorOffset - offsetExtra).toInt().coerceAtLeast(0))
+                                try {
+                                    val cursorOffset = textLayoutResult
+                                        ?.getCursorRect(bodyCurrentValue.selection.start)
+                                        ?.top
+                                    if (cursorOffset != null) {
+                                        val offsetExtra = with(density) { 100.dp.toPx() }
+                                        scrollState.animateScrollTo((cursorOffset - offsetExtra).toInt().coerceAtLeast(0))
+                                    }
+                                } catch (e: Exception) {
+                                    e.printStackTrace()
                                 }
                             }
                         }
