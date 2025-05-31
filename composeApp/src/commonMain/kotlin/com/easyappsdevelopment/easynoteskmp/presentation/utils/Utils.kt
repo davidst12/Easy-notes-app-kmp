@@ -24,7 +24,7 @@ fun formatDate(localDate: LocalDate): String {
         && localDate.year == currentDate.year) {
         stringResource(Res.string.yesterday)
     } else {
-        "${localDate.dayOfMonth} ${localDate.month.name.lowercase()} ${localDate.year}"
+        "${localDate.dayOfMonth} ${localDate.month.name.substring(0,3).lowercase()} ${localDate.year}"
     }
 }
 
@@ -38,7 +38,7 @@ fun formatDateTime(localDate: LocalDateTime): String {
         && localDate.date.year == currentDate.year) {
         stringResource(Res.string.yesterday)
     } else {
-        "${localDate.dayOfMonth} ${localDate.month.name.lowercase()} ${localDate.year} at ${localDate.hour}:${localDate.minute}"
+        "${localDate.dayOfMonth} ${localDate.month.name.substring(0,3).lowercase()} ${localDate.year} at ${localDate.hour}:${localDate.minute}"
     }
 }
 

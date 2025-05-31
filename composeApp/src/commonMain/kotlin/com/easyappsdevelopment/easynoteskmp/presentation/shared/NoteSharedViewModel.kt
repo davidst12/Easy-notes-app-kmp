@@ -145,24 +145,26 @@ class NoteSharedViewModel(
         if(!_noteListScreenState.value.isLastDetailedNoteSaved
             && _noteDetailScreenState.value.note != null) {
             viewModelScope.launch {
-                print("New note id: ${noteDetailScreenState.value.note!!.id}")
-                val succeed = if(noteDetailScreenState.value.note!!.id == -1L) {
-                    notesUseCase.addNotes(listOf(
-                        noteDetailScreenState.value.note!!.copy(
-                            id = 0L,
-                            title = currentTitleEdited,
-                            body = currentBodyEdited,
-                            modificationDate = getCurrentTimeDate()
-                        ))
-                    )
-                } else {
-                    notesUseCase.updateNotes( listOf(
-                        noteDetailScreenState.value.note!!.copy(
-                            title = currentTitleEdited,
-                            body = currentBodyEdited,
-                            modificationDate = getCurrentTimeDate()
+                var succeed = true
+                if(hasDetailNoteChange()) {
+                    succeed = if(noteDetailScreenState.value.note!!.id == -1L) {
+                        notesUseCase.addNotes(listOf(
+                            noteDetailScreenState.value.note!!.copy(
+                                id = 0L,
+                                title = currentTitleEdited,
+                                body = currentBodyEdited,
+                                modificationDate = getCurrentTimeDate()
+                            ))
                         )
-                    ))
+                    } else {
+                        notesUseCase.updateNotes( listOf(
+                            noteDetailScreenState.value.note!!.copy(
+                                title = currentTitleEdited,
+                                body = currentBodyEdited,
+                                modificationDate = getCurrentTimeDate()
+                            )
+                        ))
+                    }
                 }
                 _noteDetailScreenState.update {
                     it.copy(
@@ -396,24 +398,26 @@ class NoteSharedViewModel(
 
     private fun onSaveNote() {
         viewModelScope.launch {
-            print("New note id: ${noteDetailScreenState.value.note!!.id}")
-            val succeed = if(noteDetailScreenState.value.note!!.id == -1L) {
-                notesUseCase.addNotes(listOf(
-                    noteDetailScreenState.value.note!!.copy(
-                        id = 0L,
-                        title = currentTitleEdited,
-                        body = currentBodyEdited,
-                        modificationDate = getCurrentTimeDate()
-                    ))
-                )
-            } else {
-                notesUseCase.updateNotes( listOf(
-                    noteDetailScreenState.value.note!!.copy(
-                        title = currentTitleEdited,
-                        body = currentBodyEdited,
-                        modificationDate = getCurrentTimeDate()
+            var succeed = true
+            if(hasDetailNoteChange()) {
+                succeed = if(noteDetailScreenState.value.note!!.id == -1L) {
+                    notesUseCase.addNotes(listOf(
+                        noteDetailScreenState.value.note!!.copy(
+                            id = 0L,
+                            title = currentTitleEdited,
+                            body = currentBodyEdited,
+                            modificationDate = getCurrentTimeDate()
+                        ))
                     )
-                ))
+                } else {
+                    notesUseCase.updateNotes( listOf(
+                        noteDetailScreenState.value.note!!.copy(
+                            title = currentTitleEdited,
+                            body = currentBodyEdited,
+                            modificationDate = getCurrentTimeDate()
+                        )
+                    ))
+                }
             }
             _noteDetailScreenState.update {
                 it.copy(
@@ -502,6 +506,11 @@ class NoteSharedViewModel(
                 isLastDetailedNoteSaved = true
             ) }
         }
+    }
+
+    private fun hasDetailNoteChange() : Boolean {
+        return currentTitleEdited != _noteDetailScreenState.value.note?.title ||
+                currentBodyEdited != _noteDetailScreenState.value.note?.body
     }
 
 
