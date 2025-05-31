@@ -4,24 +4,10 @@ import com.easyappsdevelopment.easynoteskmp.domain.model.Note
 import com.easyappsdevelopment.easynoteskmp.domain.repository.IRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.datetime.LocalDate
 
 class FakeRepository : IRepository {
 
-    private val notes = mutableListOf<Note>(
-        /*Note(
-            id = 0,
-            title = "Titulo 1",
-            body = "Body 1",
-            creationDate = LocalDate(2020,1,1),
-            modificationDate = LocalDate(2020,1,1),
-            isPinned = false,
-            isPrivate = false,
-            isHighlighted = false,
-            priority = 0,
-            noteTheme = 0
-        )*/
-    )
+    private val notes = mutableListOf<Note>()
     private val notesFlow = MutableStateFlow<List<Note>>(notes.toList())
 
     override suspend fun addNotes(noteList: List<Note>): Boolean {
@@ -44,7 +30,7 @@ class FakeRepository : IRepository {
             if (index != -1) {
                 notes[index] = updatedNote
             } else {
-                notes.add(updatedNote) // opcional, si quieres simular un "upsert"
+                notes.add(updatedNote)
             }
         }
         emitNotes()
@@ -60,7 +46,6 @@ class FakeRepository : IRepository {
     }
 
     private fun emitNotes() {
-        println("Collecting: ${notes.toList()}")
         notesFlow.value = notes.toList()
     }
 }

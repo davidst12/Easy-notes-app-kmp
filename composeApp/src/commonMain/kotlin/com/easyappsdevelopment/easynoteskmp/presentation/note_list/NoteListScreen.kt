@@ -71,7 +71,7 @@ fun NoteListScreen(
         modifier = Modifier.statusBarsPadding().imePadding(),
         snackbarHost = {
             SnackbarHost(hostState = snackBarHostState)
-       },
+        },
         topBar = {
             if(state.notesList.any {it -> it.isHighlighted }) {
                 HighlightTopBar(

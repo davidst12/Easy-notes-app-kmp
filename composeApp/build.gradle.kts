@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.ksp)
     alias(libs.plugins.androidxRoom)
+    id("org.jetbrains.kotlinx.kover") version "0.9.6"
 }
 
 kotlin {
@@ -63,7 +64,15 @@ kotlin {
             implementation(libs.koin.compose)
             implementation(libs.koin.composeVM)
         }
-
+        commonTest.dependencies {
+            implementation(libs.junit)
+            implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
+            implementation("app.cash.turbine:turbine:1.0.0")
+            // implementation(libs.kotlin.test.junit)
+            // implementation(libs.androidx.test.junit)
+            // implementation(libs.androidx.espresso.core)
+        }
     }
 
     sourceSets.commonMain{
@@ -120,4 +129,16 @@ tasks.withType<org.jetbrains.kotlin.gradle.dsl.KotlinCompile<*>>().configureEach
 
 room {
     schemaDirectory("$projectDir/schemas")
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                annotatedBy("androidx.compose.runtime.Composable")
+                classes("*.databinding.*", "*.BuildConfig")
+                packages("com.easyappsdevelopment.easynoteskmp.di")
+            }
+        }
+    }
 }

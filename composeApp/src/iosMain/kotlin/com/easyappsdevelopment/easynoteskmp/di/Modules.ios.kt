@@ -5,7 +5,7 @@ import com.easyappsdevelopment.easynoteskmp.data.local.preferences.PreferencesDa
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
-val platformModule: Module
+actual val platformModule: Module
     get() = module {
         single { DatabaseFactory() }
         single { PreferencesDatastoreFactory() }
