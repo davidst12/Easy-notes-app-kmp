@@ -80,11 +80,11 @@ android {
     sourceSets["main"].resources.srcDirs("src/commonMain/resources")
 
     defaultConfig {
-        applicationId = "com.easyappsdevelopment.easynoteskmp2"
+        applicationId = "com.easyappsdevelopment.easynoteskmp3"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 3
-        versionName = "1.3"
+        versionCode = 1
+        versionName = "1.0"
     }
     packaging {
         resources {
