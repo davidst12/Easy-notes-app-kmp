@@ -16,8 +16,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.LIST_MENU_ORDER_OPTION
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.menu_font_text
 import easynoteskmp.composeapp.generated.resources.menu_order_text
@@ -97,6 +99,7 @@ fun NoteListMenu(
                     },
                     modifier = Modifier
                         .align(Alignment.End)
+                        .testTag(LIST_MENU_ORDER_OPTION)
                 )
             }
         }

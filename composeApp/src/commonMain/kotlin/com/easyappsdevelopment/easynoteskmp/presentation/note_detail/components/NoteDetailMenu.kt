@@ -13,8 +13,11 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.DETAIL_MENU_DELETE_OPTION
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.DETAIL_MENU_PIN_OPTION
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.menu_delete_text
 import easynoteskmp.composeapp.generated.resources.menu_pin_text
@@ -59,6 +62,7 @@ fun NoteDetailMenu(
                     },
                     modifier = Modifier
                         .align(Alignment.End)
+                        .testTag(DETAIL_MENU_DELETE_OPTION)
                 )
                 DropdownMenuItem(
                     content = {
@@ -73,6 +77,7 @@ fun NoteDetailMenu(
                     },
                     modifier = Modifier
                         .align(Alignment.End)
+                        .testTag(DETAIL_MENU_PIN_OPTION)
                 )
                 DropdownMenuItem(
                     content = {

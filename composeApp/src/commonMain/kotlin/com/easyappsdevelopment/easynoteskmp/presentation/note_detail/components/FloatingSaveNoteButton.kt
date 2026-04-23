@@ -10,8 +10,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.SAVE_NOTE_BUTTON
 
 @Composable
 fun FloatingSaveNoteButton(
@@ -28,7 +30,8 @@ fun FloatingSaveNoteButton(
         backgroundColor = colorScheme.fabButton,
         modifier = Modifier
             .padding(8.dp)
-            .size(60.dp),
+            .size(60.dp)
+            .testTag(SAVE_NOTE_BUTTON),
         elevation = FloatingActionButtonDefaults.elevation(
             defaultElevation = 8.dp
         )

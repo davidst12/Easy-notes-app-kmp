@@ -12,10 +12,12 @@ import androidx.compose.material.Divider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.domain.model.Note
 import com.easyappsdevelopment.easynoteskmp.domain.model.UserPreferences
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppThemeProvider
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.NOTE_LIST
 
 @Composable
 fun NotesLazyColumn(
@@ -35,7 +37,8 @@ fun NotesLazyColumn(
                 interactionSource = MutableInteractionSource(),
                 indication = null,
                 onClick = {}
-            ),
+            )
+            .testTag(NOTE_LIST),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.Start
     ){

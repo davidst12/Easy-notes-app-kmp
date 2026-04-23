@@ -1,4 +1,6 @@
+import org.gradle.internal.impldep.org.junit.experimental.categories.Categories.CategoryFilter.include
 import org.jetbrains.kotlin.cfg.pseudocode.or
+import org.jetbrains.kotlin.fir.declarations.builder.buildTypeAlias
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -73,6 +75,20 @@ kotlin {
             // implementation(libs.androidx.test.junit)
             // implementation(libs.androidx.espresso.core)
         }
+        val androidInstrumentedTest by getting {
+            dependencies {
+                // El motor de tests para Compose en Android
+                implementation("androidx.compose.ui:ui-test-junit4-android:1.6.0")
+
+                // Librería estándar de JUnit para Android
+                implementation(libs.androidx.test.junit)
+                implementation("androidx.test:runner:1.2.1")
+
+                // Opcional: Si usas Koin u otro DI, añade su versión de test aquí
+                implementation("io.insert-koin:koin-test:3.6.0-Beta4")
+
+            }
+        }
     }
 
     sourceSets.commonMain{
@@ -89,11 +105,13 @@ android {
     sourceSets["main"].resources.srcDirs("src/commonMain/resources")
 
     defaultConfig {
-        applicationId = "com.easyappsdevelopment.easynoteskmp3"
+        applicationId = "com.easyappsdevelopment.easynoteskmp2"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.3"
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     packaging {
         resources {
@@ -103,6 +121,10 @@ android {
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
+        }
+        getByName("debug") {
+            enableAndroidTestCoverage = true
+            enableUnitTestCoverage = true
         }
     }
     compileOptions {
@@ -115,10 +137,16 @@ android {
     dependencies {
         debugImplementation(compose.uiTooling)
     }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 dependencies {
     add("kspCommonMainMetadata", libs.androidx.room.compiler)
+
+    // Necesario para que el emulador pueda lanzar la actividad de test
+    debugImplementation("androidx.compose.ui:ui-test-manifest:1.6.0")
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.dsl.KotlinCompile<*>>().configureEach {
@@ -136,9 +164,16 @@ kover {
         filters {
             excludes {
                 annotatedBy("androidx.compose.runtime.Composable")
-                classes("*.databinding.*", "*.BuildConfig")
                 packages("com.easyappsdevelopment.easynoteskmp.di")
             }
         }
+    }
+}
+
+configurations.all {
+    resolutionStrategy {
+        // Forzamos a que todo use la 1.6.0 para evitar duplicados con la 1.7-alpha
+        force("androidx.compose.ui:ui-test-junit4-android:1.6.0")
+        force("androidx.compose.ui:ui-test-android:1.6.0")
     }
 }

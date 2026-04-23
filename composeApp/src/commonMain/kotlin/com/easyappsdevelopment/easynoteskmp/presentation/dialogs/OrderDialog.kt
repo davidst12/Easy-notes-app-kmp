@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -32,6 +33,9 @@ import easynoteskmp.composeapp.generated.resources.dialog_order_priority_last_op
 import easynoteskmp.composeapp.generated.resources.dialog_order_title
 import com.easyappsdevelopment.easynoteskmp.domain.model.SortOrder
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.ORDER_DIALOG_ACCEPT
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.ORDER_DIALOG_CANCEL
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.ORDER_DIALOG_SELECTION
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -84,7 +88,8 @@ fun OrderDialog(
                             colors = RadioButtonDefaults.colors(
                                 unselectedColor = colorScheme.icons,
                                 selectedColor = colorScheme.icons
-                            )
+                            ),
+                            modifier = Modifier.testTag(ORDER_DIALOG_SELECTION + "_$i")
                         )
                         Text(
                             text = text,
@@ -113,6 +118,7 @@ fun OrderDialog(
                             .clickable {
                                 closeDialog()
                             }
+                            .testTag(ORDER_DIALOG_CANCEL)
                     )
                     Text(
                         text = stringResource(Res.string.dialog_accept),
@@ -129,6 +135,7 @@ fun OrderDialog(
                                 onAccept(currentAppNotesOrderSelected)
                                 closeDialog()
                             }
+                            .testTag(ORDER_DIALOG_ACCEPT)
                     )
                 }
             }

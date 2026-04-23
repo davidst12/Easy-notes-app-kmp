@@ -17,10 +17,12 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
 import com.easyappsdevelopment.easynoteskmp.presentation.utils.EMPTY_DATE_TIME
 import com.easyappsdevelopment.easynoteskmp.presentation.utils.formatDateTime
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.DETAIL_MENU_ICON
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.cancel_keyboard_text
 import easynoteskmp.composeapp.generated.resources.detailed_created_text
@@ -79,7 +81,8 @@ fun NoteDetailHeader(
                 .size(32.dp)
                 .clickable {
                     onMenuClick()
-                },
+                }
+                .testTag(DETAIL_MENU_ICON),
             tint = colorScheme.icons
         )
     }

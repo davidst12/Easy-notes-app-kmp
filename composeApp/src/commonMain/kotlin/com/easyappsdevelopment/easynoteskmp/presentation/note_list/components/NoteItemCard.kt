@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -46,6 +47,7 @@ import com.easyappsdevelopment.easynoteskmp.presentation.utils.EMPTY_DATE_TIME
 import com.easyappsdevelopment.easynoteskmp.presentation.utils.formatDate
 import com.easyappsdevelopment.easynoteskmp.presentation.utils.getFontSizeMultiplier
 import com.easyappsdevelopment.easynoteskmp.presentation.utils.getNotePriorityColor
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.NOTE_PIN_ICON
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.keep_icon
 import org.jetbrains.compose.resources.vectorResource
@@ -175,7 +177,8 @@ fun NoteItemCard(
                         modifier = Modifier
                             .wrapContentSize()
                             .size(16.dp)
-                            .rotate(45.0f),
+                            .rotate(45.0f)
+                            .testTag("${NOTE_PIN_ICON}_${note.title}"),
                         tint = noteColorScheme.titleColor,
                     )
                     Spacer(

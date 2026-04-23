@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -35,6 +36,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.easyappsdevelopment.easynoteskmp.domain.model.LayoutStyle
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.CLEAN_SEARCH_BAR_ICON
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.LIST_MENU
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.SEARCH_BAR
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.dashboard
 import easynoteskmp.composeapp.generated.resources.home_search_hint
@@ -104,7 +108,8 @@ fun SearchTopBar(
                     .size(36.dp)
                     .clickable {
                         onMenuClick()
-                    },
+                    }
+                    .testTag(LIST_MENU),
                 tint = colorScheme.icons,
             )
         }
@@ -134,7 +139,8 @@ fun SearchBar(
         BasicTextField(
             modifier = modifier
                 .weight(1f)
-                .padding(horizontal = 24.dp),
+                .padding(horizontal = 24.dp)
+                .testTag(SEARCH_BAR),
             value = searchString,
             onValueChange = { newSearchString ->
                 onTextChange(newSearchString)
@@ -169,7 +175,7 @@ fun SearchBar(
                     if (searchString.isNotEmpty()) {
                         onTextChange("")
                     }
-                },
+                }.testTag(CLEAN_SEARCH_BAR_ICON),
         ) {
             if (searchString.isNotEmpty()) {
                 Icon(

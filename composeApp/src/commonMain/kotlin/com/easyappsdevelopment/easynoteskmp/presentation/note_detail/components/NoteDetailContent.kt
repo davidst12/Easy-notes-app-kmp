@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -53,6 +54,8 @@ import com.easyappsdevelopment.easynoteskmp.domain.model.UserPreferences
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppThemeProvider
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.note.NoteThemeProvider
 import com.easyappsdevelopment.easynoteskmp.presentation.utils.getFontSizeMultiplier
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.BODY_NOTE_TEXT_FIELD
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.TITLE_NOTE_TEXT_FIELD
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.detailed_note_body_hint
 import easynoteskmp.composeapp.generated.resources.detailed_note_title_hint
@@ -110,7 +113,8 @@ fun NoteDetailContent(
             BasicTextField(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .wrapContentHeight(),
+                    .wrapContentHeight()
+                    .testTag(TITLE_NOTE_TEXT_FIELD),
                 value = titleCurrentValue,
                 onValueChange = {
                     titleCurrentValue = it
@@ -140,6 +144,7 @@ fun NoteDetailContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .wrapContentHeight()
+                    .testTag(BODY_NOTE_TEXT_FIELD)
                     .onFocusEvent { event ->
                         if (event.isFocused) {
                             coroutineScope.launch {

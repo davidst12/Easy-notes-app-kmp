@@ -10,8 +10,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.NEW_NOTE_BUTTON
 
 @Composable
 fun FloatingAddNoteButton(
@@ -24,7 +26,8 @@ fun FloatingAddNoteButton(
         },
         modifier = Modifier
             .padding(8.dp)
-            .size(60.dp),
+            .size(60.dp)
+            .testTag(NEW_NOTE_BUTTON),
         shape = RoundedCornerShape(
             12.dp
         ),

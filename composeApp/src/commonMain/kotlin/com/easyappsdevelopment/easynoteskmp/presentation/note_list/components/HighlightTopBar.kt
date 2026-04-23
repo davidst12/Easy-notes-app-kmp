@@ -21,9 +21,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.easyappsdevelopment.easynoteskmp.domain.model.Note
 import com.easyappsdevelopment.easynoteskmp.presentation.theme.app.AppColorScheme
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.LIST_HIGHLIGHT_MENU_DELETE_OPTION
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.LIST_HIGHLIGHT_MENU_PIN_OPTION
+import com.easyappsdevelopment.easynoteskmp.utils.TestTags.LIST_MENU_ORDER_OPTION
 import easynoteskmp.composeapp.generated.resources.Res
 import easynoteskmp.composeapp.generated.resources.keep_icon
 import easynoteskmp.composeapp.generated.resources.keep_off_icon
@@ -117,7 +121,8 @@ fun HighlightTopBar(
                         .clickable {
                             onItemClick(HighlightTopBarItems.CHANGE_NOTE_PIN)
                         }
-                        .rotate(45.0f),
+                        .rotate(45.0f)
+                        .testTag(LIST_HIGHLIGHT_MENU_PIN_OPTION),
                     tint = colorScheme.icons,
                 )
             }
@@ -129,7 +134,8 @@ fun HighlightTopBar(
                     .size(28.dp)
                     .clickable {
                         onItemClick(HighlightTopBarItems.DELETE_NOTES)
-                    },
+                    }
+                    .testTag(LIST_HIGHLIGHT_MENU_DELETE_OPTION),
                 tint = colorScheme.icons,
             )
         }
