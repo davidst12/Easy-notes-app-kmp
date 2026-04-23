@@ -32,8 +32,8 @@
 
     <string name="home_search_hint">Buscar en notas</string>
 
-    <string name="detailed_created_text">Creado: </string>
-    <string name="detailed_edited_text">Editado: </string>
+    <string name="detailed_created_text">Creada: </string>
+    <string name="detailed_edited_text">Editada: </string>
     <string name="detailed_note_title_hint">Título</string>
     <string name="detailed_note_body_hint">Nota</string>
 

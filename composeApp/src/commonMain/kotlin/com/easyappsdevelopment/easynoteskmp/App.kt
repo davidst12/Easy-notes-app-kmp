@@ -4,24 +4,14 @@ import androidx.compose.material.MaterialTheme
 import androidx.compose.runtime.*
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
-import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteDetailedViewModel
-import com.easyappsdevelopment.easynoteskmp.ViewModels.NoteViewModel
-import com.easyappsdevelopment.easynoteskmp.UI.Navigation
-import com.easyappsdevelopment.easynoteskmp.PreferencesDatastore.PreferencesHandler
+import com.easyappsdevelopment.easynoteskmp.presentation.navigation.AppNavigation
 
 @Composable
 @Preview
-fun App(
-    homeViewmodel: NoteViewModel,
-    detailedViewModel: NoteDetailedViewModel,
-) {
+fun App() {
     MaterialTheme {
-        val prefHandler = PreferencesHandler.getInstance()
-        val event = prefHandler.preferencesChangeEvent
-
-        Navigation(homeViewmodel, detailedViewModel)
-
+        AppNavigation()
     }
 }
 
-expect fun isIosSystem(): Boolean
+//expect fun isIosSystem(): Boolean
