@@ -5,13 +5,14 @@ import androidx.compose.runtime.*
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 import com.easyappsdevelopment.easynoteskmp.presentation.navigation.AppNavigation
+import org.koin.compose.KoinContext
 
 @Composable
 @Preview
 fun App() {
-    MaterialTheme {
-        AppNavigation()
+    KoinContext {
+        MaterialTheme {
+            AppNavigation()
+        }
     }
 }
-
-//expect fun isIosSystem(): Boolean
